@@ -1,29 +1,107 @@
-# Evolve-video
+# EvolveVideo
 
-基于 MiniMax H3 的条件生成图搜索研究原型。外层策略根据任务与视频反馈修改参考条件和生成 DAG，使用冻结协议验证跨任务迁移。
+**Evidence-guided conditional workflows for budget-constrained multi-shot video generation.**
 
-- [H3 运行指南](README_MINIMAX_H3.md)
-- [V41 评估、预算与条件组合选择](docs/evaluation_v41.md)：隔离属性观察、固定质量维度、逐 seed 成本约束、有界自动复核和服务器验证命令。
-- [完整方法说明（Word，2026-10-01）](docs/Evolve-video_完整方法说明_2026-10-01.docx)：架构、条件交互实验、经验迁移、剧情约束与当前验证边界。
-- [v2 方法、实验、恢复与故事契约](docs_conditioning_graph_search.md)
-- [质量—成本权衡、预算与收益图](docs_conditioning_cost.md)：调用次数＋生成视频秒数的净收益选择，实际耗时独立记录；使用新增成本配置启用。
-- [多目标协商与分阶段预沉淀](docs_conditioning_bargaining.md)：保留净收益对照，新增 KS／Nash 模式、逐指标交互、停止规则和数据规模审计。
-- [Story350 数据与运行流程](docs_story350.md)：200／50／100 叙事任务规格、固定参考素材准备、15 条训练池调试集、净收益／KS／Nash 对照和学习曲线。
-- [本地模型与接口边界](docs_h3_local.md)
-- [Mini50 素材与划分](docs_h3_mini50.md)
+[![Tests](https://github.com/LoveCitySkyline/Evolve-video/actions/workflows/tests.yml/badge.svg)](https://github.com/LoveCitySkyline/Evolve-video/actions/workflows/tests.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+
+EvolveVideo adapts generation workflows around a **frozen video backbone**. It
+represents generation, frame extraction and composition as a conditioning graph;
+uses observed evidence and training experience to propose and select a repair;
+and independently audits the candidate against a declared fallback.
+
+This repository accompanies a research manuscript; it does **not** claim CVPR
+acceptance. No backbone fine-tuning, Qwen service, proprietary checkpoint, cloud
+account or paid model call is required for the offline quick start.
+
+## Quick start (offline)
+
+Python 3.10 or newer is required. Run from the repository root:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[video]'
-# 另行安装 FFmpeg/ffprobe 并加入 PATH。
-python -m unittest discover -s tests
-python scripts/check_story_contracts.py
-python -m evovideo_skill.conditioning_runner \
-  --config configs/conditioning_graph_search_smoke.json --smoke \
-  --output-dir outputs/v2_smoke
+source .venv/bin/activate                  # Windows: .venv\Scripts\activate
+python -m pip install -e .
+evovideo-paper doctor
+evovideo-paper price examples/paper/conditioning_graph.json
+evovideo-paper score examples/paper/labels.json
+python scripts/reproduce_paper_tables.py --output-dir outputs/paper_tables
+python scripts/check_release.py
 ```
 
-v2 增加预算预留幂等、程序生成的策略结构模板、交互证据覆盖报告、保守结构回退、随机组合对照、按候选调用/生成时长匹配的固定基线，以及剧情状态与硬约束验收。旧 checkpoint 与新代码协议不兼容，请保留旧结果并使用新输出目录。
+The graph and label examples are **synthetic engineering fixtures**, not research
+results. Table replay reads separate historical endpoint records without creating
+new visual labels or contacting a model provider.
 
-软件测试和 synthetic smoke 不代表真实 H3 质量提升。故事数据为待人工和素材审核的草案。正式实验需冻结模型与素材、配置独立 final verifier，并完成盲评。
+Media utilities and the complete test suite additionally need FFmpeg and ffprobe
+on `PATH`, plus the optional Python dependencies:
+
+```bash
+# Ubuntu/Debian: sudo apt-get install ffmpeg
+# macOS/Homebrew: brew install ffmpeg
+python -m pip install -e '.[video]'
+python -m unittest discover -s tests -q
+python scripts/check_story_contracts.py
+```
+
+## Released components
+
+| Component | Location | Scope |
+|---|---|---|
+| Graph, execution and cache framework | [`src/evovideo_skill`](src/evovideo_skill) | Historical and current primitives |
+| Portable pricing and S/F/U accounting | [`src/evovideo_skill/paper`](src/evovideo_skill/paper) | Offline inspection, no generation |
+| Executed routing instructions | [`paper/prompts`](paper/prompts) | Actual TRAIN/heldout C/CG prompts |
+| Training experience | [`paper/experience/train160`](paper/experience/train160) | 160 TRAIN histories, including failures and unknowns |
+| Frozen gate and scoring functions | [`src/evovideo_skill/paper`](src/evovideo_skill/paper) | Original pure functions with provenance |
+| Endpoint snapshots and replay | [`paper/results`](paper/results) | Recompute validation/test tables from archived records |
+| Task specifications and splits | [`benchmarks`](benchmarks) | Story350 and VBench-derived Story550 |
+
+Read [method/code correspondence](docs/method.md), [reproduction](docs/reproducibility.md),
+[data/licenses](docs/data.md), and [release scope](docs/release_scope.md).
+
+## Workflows and terminology
+
+| Paper-facing name | Historical code name | Operation |
+|---|---|---|
+| Independent generation (IG) | `direct`, `D` | Generate shots independently from their shot text |
+| Final-shot repair (FR) | `repair_goal`, `G` | Replace the final shot using required state and predecessor boundary |
+| Frame propagation (FP) | `carry`, `C` | Condition each continuation on the actual predecessor endpoint |
+| Propagation + final-shot repair (FP+FR) | `carry_goal`, `CG` | Propagated prefix plus a goal-directed replacement tail |
+
+The released paper-facing controller observes an already acquired FP sequence
+and optionally selects its compatible FP+FR tail. This differs from earlier
+direct-source allocators and later generative-suffix experiments. Retention costs
+no *additional* video request; acquiring/observing that baseline is not free.
+
+## Interpreting results
+
+Complete success, requirement support, paired preference and admission are
+different measurements. Unknowns and interrupted stories stay in declared
+denominators. Rejected candidates retain their acquisition costs.
+
+The released C-conditioned replay has 2/25 validation and 4/65 test multi-shot
+complete successes after admission, matching FP. Test confirmed-requirement
+support improves by approximately 1.23 percentage points. It does **not** establish
+a complete-success advantage over FP. Runs use one seed and historically exposed
+heldout material; they are retrospective analyses, not a new confirmatory test.
+
+## Live inference and legacy code
+
+H3 clients/media utilities are included; authorized compatible services,
+checkpoints and their terms are external requirements. Setup and CI do not
+deploy a service or resume experiments. Configure credentials via environment
+variables and never commit them. See [backend setup](docs/backend.md).
+
+Original configs, runners, verifier adapters and `docs_*.md` remain for historical
+compatibility. Their old verifier defaults are **not** the paper protocol. The
+[legacy README](docs/README_legacy.md) is archived; start with the public interfaces
+above. Synthetic smoke gains are not empirical video-quality evidence.
+
+## Citation, license and contributions
+
+[CITATION.cff](CITATION.cff) identifies this software release. Paper bibliographic
+metadata will be added when public; no DOI or acceptance claim is fabricated.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+Original project code is [Apache-2.0](LICENSE). Third-party model, data and media
+terms remain separate: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

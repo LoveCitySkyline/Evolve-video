@@ -1,0 +1,26 @@
+{
+  "fixture_only": true,
+  "cohort": {
+    "synthetic-complete": [
+      "event",
+      "continuity"
+    ],
+    "synthetic-partial": [
+      "event",
+      "continuity"
+    ],
+    "synthetic-missing": [
+      "event"
+    ]
+  },
+  "judgments": {
+    "synthetic-complete": {
+      "event": "S",
+      "continuity": "S"
+    },
+    "synthetic-partial": {
+      "event": "S",
+      "continuity": "F"
+    }
+  }
+}

@@ -29,6 +29,7 @@ def diagnose(root):
             'automation': meta.get('automation', {}),
             'review_schedule': meta.get('review_schedule', {}),
             'response_format_failures': meta.get('response_format_failures', []),
+            'scoped_evaluation_reuse': meta.get('scoped_evaluation_reuse', {}),
             'processing_summary': meta.get('processing_summary'),
             'review_failures': meta.get('processing_diagnostics', {}).get('review_failure_components', []),
             'fact_conflicts': meta.get('fact_consistency', {}).get('unresolved', {}),
@@ -82,9 +83,17 @@ def diagnose(root):
         'automation_counts': dict(Counter(r['automation'].get('disposition', 'legacy_unspecified')
                                          for r in unique.values())),
         'review_scheduling_counts': dict(Counter(
-            f"{entry.get('action', 'unknown')}:{entry.get('reason', 'unknown')}"
+            f"{entry.get('effective_action', entry.get('action', 'unknown'))}:{entry.get('reason', 'unknown')}"
             for r in unique.values() for entry in r['review_schedule'].get('components', []))),
         'initial_format_failure_count': sum(len(r['response_format_failures']) for r in unique.values()),
+        'scoped_evaluation_reuse': {
+            'initial_groups_reused': sum(r['scoped_evaluation_reuse'].get('initial_groups_reused', 0)
+                                        for r in unique.values()),
+            'review_components_reused': sum(r['scoped_evaluation_reuse'].get('review_components_reused', 0)
+                                           for r in unique.values()),
+            'independent_observations_on_hits': 0,
+            'qualification': 'Counts deduplicate judgment paths. Reuse is not an independent observation; '
+                             'provider calls and generation costs remain separately accounted.'},
         'per_task': {task: dict(Counter(r['status'] for r in unique.values() if r['task_id'] == task))
                      for task in sorted({r['task_id'] for r in records if r['task_id']})},
         'failed_component_counts': dict(Counter(r['reason'] for r in failures)),

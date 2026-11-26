@@ -176,8 +176,30 @@ def derive_state_assessment(row, rule):
         row['assessment'] = {'outcome': outcome}
 
 
+def normalize_envelope(raw, criteria, manifest=None):
+    """Accept an exact redundant host scope, never repair judgment content.
+
+    Some providers echo output_contract.segment_id beside criteria. It is
+    metadata only when its integer value agrees with BOTH the requested scope
+    and the supplied evidence view. Unknown fields or conflicting scopes remain
+    invalid. The original response is never mutated.
+    """
+    if not isinstance(raw, dict) or 'segment_id' not in raw:
+        return raw
+    if set(raw) != {'criteria', 'segment_id'} or not is_scoped(criteria):
+        raise ValueError('redundant segment_id requires an otherwise exact single-window envelope')
+    expected = next(iter(criteria.values()))['story_shot_index']
+    actual = raw['segment_id']
+    view = (manifest or {}).get('evaluation_view', {})
+    if (type(actual) is not int or actual != expected
+            or type(view.get('segment_id')) is not int or view['segment_id'] != expected):
+        raise ValueError('redundant segment_id conflicts with the requested/evidence window')
+    return {'criteria': deepcopy(raw['criteria'])}
+
+
 def project(raw, criteria, manifest=None):
     """Project one semantic decision to the legacy internal shape; never infer facts."""
+    raw = normalize_envelope(raw, criteria, manifest)
     rows = raw.get('criteria') if isinstance(raw, dict) else None
     if not isinstance(rows, dict) or set(rows) != set(criteria) or set(raw) != {'criteria'}:
         raise ValueError('single-window response requires exactly the requested criteria keys')

@@ -192,7 +192,7 @@ class InteractionRunnerTests(unittest.TestCase):
         self.assertEqual(self.runner.memory.entries, {})
         self.assertFalse(list((self.runner.root / "evaluations").glob("*.json")))
 
-    def test_unknown_candidate_excludes_whole_round_and_continues_without_refund(self):
+    def test_unknown_candidate_retains_complete_arms_and_continues_without_refund(self):
         self.config["candidate_review_policy"] = "skip-experiment"
         self.runner = ConditioningRunner(self.dataset, self.ev, ConditioningSmokePlanner(),
             self.root / "skip-run", self.config, {"provider": "local-fake"})
@@ -200,6 +200,8 @@ class InteractionRunnerTests(unittest.TestCase):
         unknowns = []
         def execute(task, graph, **kwargs):
             result = original(task, graph, **kwargs)
+            result.artifact.metadata["vlm_evaluation"] = {"verification_metadata": {
+                "verifier_protocol": "boundary-grounded-video-evidence-v9"}}
             cfg = graph.nodes[-1].config
             if (not unknowns and "reference_ids" in cfg and "duration_seconds" not in cfg
                     and task.metadata["evaluation_seed"] == 456):
@@ -215,20 +217,28 @@ class InteractionRunnerTests(unittest.TestCase):
             self.runner.learn()
         self.assertEqual(len(unknowns), 1)
         self.assertTrue(observe.called)
-        self.assertTrue(all("factorial/0/" not in call.args[4] for call in observe.call_args_list))
+        learned = [call.args[4] for call in observe.call_args_list]
+        self.assertIn("factorial/0/a", learned)
+        self.assertIn("factorial/0/joint", learned)
+        self.assertNotIn("factorial/0/b", learned)
         report = json.loads((self.runner.root / "interactions/0000.json").read_text())
-        self.assertEqual(report["status"], "evidence_incomplete")
-        self.assertEqual((report["failed_cell"], report["failed_seed"]), ("b", 456))
-        self.assertEqual(len(report["cells"]["b"]), 2)
-        self.assertEqual(report["unexecuted_cells"], ["joint"])
+        self.assertEqual(report["status"], "partial_evidence")
+        self.assertEqual(len(report["cells"]["b"]), 3)
+        self.assertIsNone(report["cells"]["b"][-1]["score"])
+        self.assertEqual(len(report["cells"]["joint"]), 3)
+        self.assertEqual(report["partial_learning"]["partial_cells"], ["b"])
         self.assertEqual(report["selected_cell"], "parent")
-        self.assertEqual(report["comparisons_to_parent"], {})
+        self.assertEqual(set(report["comparisons_to_parent"]), {"anchor", "a", "joint"})
         self.assertIsNone(report["interaction"])
-        self.assertEqual(report["budget"]["reserved_calls"], unknowns[0])
+        partial = report["partial_learning"]["comparisons_to_parent"]["b"]
+        self.assertIsNone(partial["quality"]["mean"])
+        self.assertEqual(partial["quality"]["planned_count"], 3)
+        self.assertTrue(partial["cost"]["complete"])
         self.assertGreaterEqual(self.runner.ledger.reserved_calls, unknowns[0])
         self.assertEqual(json.loads((self.runner.root / "interactions/0001.json").read_text())["status"], "complete")
         summary = json.loads((self.runner.root / "learning_summary.json").read_text())["evidence_exclusions"]
-        self.assertEqual(summary["excluded_iterations"], [0])
+        self.assertEqual(summary["excluded_iterations"], [])
+        self.assertEqual(summary["partially_observed_experiments"], 1)
         self.assertEqual(summary["reported_experiments"], 2)
         audit = json.loads(next((self.runner.root / "unobserved_evaluations").glob("*.json")).read_text())
         self.assertEqual(audit["seed"], 456)

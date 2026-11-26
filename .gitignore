@@ -36,3 +36,12 @@ outputs/
 
 # Local source archives
 src/*.zip
+
+# Public credential template is safe; runtime/media remain private.
+!.env.example
+*.mp4
+*.mov
+*.mkv
+*.safetensors
+*.ckpt
+*.pt

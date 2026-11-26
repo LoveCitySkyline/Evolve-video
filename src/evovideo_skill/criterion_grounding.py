@@ -68,6 +68,15 @@ class SemanticJudgmentError(ValueError):
     category = 'semantic_conflict'
 
 
+class TemporalGroundingError(ValueError):
+    """Machine-readable field failures, without a suggested visual verdict."""
+    category = 'response_format'
+
+    def __init__(self, message, issues):
+        super().__init__(message)
+        self.issues = issues
+
+
 class AssessmentContractError(ValueError):
     def __init__(self, name, kind, issues):
         self.issues = issues
@@ -206,6 +215,30 @@ def grounding_output_contract(criteria, spans, manifest=None):
                     'Keep source boundary timestamps at supplied precision; do not round a last frame to the excluded endpoint. '
                     'Never clamp, invent, or move an out-of-window event to make it fit. '
                     'Include this field even when the same timestamp appears in evidence prose.'}
+            view = (manifest or {}).get('evaluation_view', {})
+            sources = view.get('temporal_index', []) if view.get('kind') == 'full_video' else [view]
+            boundaries = []
+            for span in target_spans:
+                for source in sources:
+                    if source.get('segment_id') != span['segment_id']:
+                        continue
+                    for frame in source.get('boundary_frames', []):
+                        t = frame.get('source_timestamp_seconds')
+                        if (frame.get('segment_id') == span['segment_id']
+                                and frame.get('boundary') in ('first', 'last') and frame.get('media_label')
+                                and type(t) in (int, float) and math.isfinite(t)
+                                and span['start_seconds'] <= t < span['end_seconds']):
+                            boundaries.append({'segment_id': span['segment_id'],
+                                'boundary': frame['boundary'], 'source_timestamp_seconds': t,
+                                'media_label': frame['media_label']})
+            if boundaries:
+                contract['evidence_times_seconds']['supplied_boundary_frames'] = boundaries
+                contract['evidence_times_seconds']['boundary_instruction'] = (
+                    'When citing an attached boundary image, copy its exact source_timestamp_seconds. '
+                    'These are available citations, not required answers or replacement timestamps. '
+                    'A boundary still alone cannot establish motion through a window. '
+                    'For motion, inspect the supplied video or frame sequence as well. '
+                    'Never replace an invalid citation with a nearby timestamp without inspecting that evidence.')
             contexts = [previous_boundary_evidence(rule, spans, manifest, span['segment_id'])
                         for span in target_spans]
             contexts = [context for context in contexts if context]
@@ -319,6 +352,7 @@ def validate_grounding(name, definition, item, spans, manifest=None):
     if definition.get("temporal_grounding"):
         by_id = {s["segment_id"]: s for s in spans}
         problems = []
+        temporal_issues = []
         for row in targets:
             context = previous_boundary_evidence(definition, spans, manifest, row['segment_id'])
             context_times = {context['source_timestamp_seconds'], context['display_timestamp_seconds']} if context else set()
@@ -350,9 +384,17 @@ def validate_grounding(name, definition, item, spans, manifest=None):
                 f"[{span['start_seconds']}, {span['end_seconds']}): {reason}; "
                 f"received={repr(times)[:240]}; status={row['status']}; "
                 f"allowed_previous_boundary={sorted(context_times)}")
+            temporal_issues.append({'category': 'response_format', 'code': reason,
+                'location': f"criteria.{name}.segments[segment_id={row['segment_id']}].evidence_times_seconds",
+                'segment_id': row['segment_id'],
+                'window': {**span, 'end_is_exclusive': True},
+                'allowed_previous_boundary': sorted(context_times),
+                'message': 'Cite actual original-video evidence inside this half-open window. '
+                    'Do not copy the excluded endpoint, clamp timestamps, or infer missing video from missing JSON.'})
         if problems:
-            raise ValueError(f"{name}: evidence_times_seconds at each applicable segment: " + '; '.join(problems) +
-                '. Add missing fields from the SAME actual evidence; never invent/clamp timestamps or treat missing JSON as missing video.')
+            raise TemporalGroundingError(f"{name}: evidence_times_seconds at each applicable segment: " + '; '.join(problems) +
+                '. Add missing fields from the SAME actual evidence; never invent/clamp timestamps or treat missing JSON as missing video.',
+                temporal_issues)
     if not kind:
         return
     if index is not None and any((row['status'], row['score']) != (item['status'], item['score'])

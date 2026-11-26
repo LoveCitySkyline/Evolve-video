@@ -1,0 +1,7 @@
+EvolveVideo
+Copyright 2026 EvolveVideo contributors
+
+This distribution includes task specifications and a scoring script from
+shantelal8/VBench-Story550, revision 4cadc3af366554e3547e5b819e1f4e21c8405d2b.
+Its Apache-2.0 license is retained in benchmarks/story550/LICENSE.
+See THIRD_PARTY_NOTICES.md for the scope of third-party data and model terms.

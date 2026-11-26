@@ -1,3 +1,5 @@
+> **Historical interface guide.** This document describes earlier research configurations, including legacy verifier adapters. It is not the current paper protocol. Start with [README](README.md) and [the reproduction guide](docs/reproducibility.md); no verifier service is enabled by the offline quick start.
+
 # MiniMax H3 完整运行指南
 
 本文档说明如何从零运行本仓库当前的 MiniMax H3 主实验：启动本地 H3、准备

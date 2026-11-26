@@ -5,6 +5,7 @@ Audio is deliberately delegated to the existing reference-aware Omni verifier.
 """
 from copy import deepcopy
 import base64
+import hashlib
 import json
 import math
 import mimetypes
@@ -32,7 +33,8 @@ from evovideo_skill.scoped_judgment import (SCOPED_RESPONSE_PROTOCOL, SCOPED_JUD
     is_scoped, output_contract as scoped_output_contract, project as project_scoped)
 
 
-VERIFIER_PROTOCOL_VERSION = "dependency-scoped-evaluation-v41.3"
+VERIFIER_PROTOCOL_VERSION = "immutable-scoped-evidence-v41.8"
+SCOPED_MEDIA_PROTOCOL = "lossless-window-sampling-v1"
 
 
 class VerifierFormatError(VideoApiError, ValueError):
@@ -64,6 +66,11 @@ def unresolved_response(subset, spans, failure):
             for index in required_segment_ids(name, rule, spans)]}
         for name, rule in subset.items()}
     rows.update(deepcopy(getattr(failure, 'valid_observations', {})))
+    if getattr(failure, 'scoped_measurement_id', None):
+        for row in rows.values():
+            row['scoped_measurement_id'] = failure.scoped_measurement_id
+            if getattr(failure, 'evaluation_reuse', None):
+                row['evaluation_reuse'] = deepcopy(failure.evaluation_reuse)
     return rows
 
 FRAME_INPUT_INSTRUCTIONS = """
@@ -582,7 +589,10 @@ class ConditioningVideoVerifier:
                 or not 0 <= span["start_seconds"] < span["end_seconds"]):
             raise ValueError("invalid fixed-window video interval")
         if kind == "video":
-            target = self.root / "media" / (stable_hash([source_hash, self.profile["fps"], self.profile["max_width"], span]) + ".mp4")
+            media_key = [source_hash, self.profile["fps"], self.profile["max_width"], span]
+            if span is not None:
+                media_key.append(SCOPED_MEDIA_PROTOCOL)
+            target = self.root / "media" / (stable_hash(media_key) + ".mp4")
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 fd, name = tempfile.mkstemp(suffix=".mp4", dir=target.parent)
@@ -593,7 +603,8 @@ class ConditioningVideoVerifier:
                             if span is not None else "")
                     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(path),
                         "-map", "0:v:0", "-an", "-vf", trim + f"fps={self.profile['fps']},scale='min({self.profile['max_width']},iw)':-2",
-                        "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(temporary)],
+                        "-c:v", "libx264", "-crf", "0" if span is not None else "20",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(temporary)],
                         check=True, capture_output=True, timeout=120)
                     temporary.replace(target)
                 finally:
@@ -615,6 +626,7 @@ class ConditioningVideoVerifier:
             if not math.isfinite(duration) or duration <= 0 or count <= 0 or abs(duration - expected) > 1 / self.profile["fps"] + .001:
                 raise ValueError("fixed-window evidence is empty or has incorrect duration; no padding or substituted window")
             result["window_metadata"] = {**span, "clip_duration_seconds": duration,
+                "sampling_protocol": SCOPED_MEDIA_PROTOCOL,
                 "sampled_frame_count": count, "source_time_offset_seconds": span["start_seconds"],
                 "clip_time_origin_seconds": 0, "sampled_media_hash": stable_hash(data.hex()),
                 "sampled_media_file": path.name}
@@ -928,6 +940,8 @@ class ConditioningVideoVerifier:
         if shared_review and text_payload.get('output_contract', {}).get('response_mode') == 'missing_credit_patch':
             from evovideo_skill.review_observations import PATCH_SYSTEM
             system = PATCH_SYSTEM + (FRAME_INPUT_INSTRUCTIONS if fixed else '')
+        from evovideo_skill.verifier_prompting import compile_prompt
+        system, prompt_audit = compile_prompt(text_payload, system, self.response_contract_instructions)
         key = os.environ.get(p["api_key_env"])
         if not key:
             raise VideoApiError(f"missing {p['api_key_env']}")
@@ -976,9 +990,13 @@ class ConditioningVideoVerifier:
         if p["transport"] == "dashscope_video" and image_count > 250:
             raise VideoApiError("verifier image count exceeds the 250-image Base64 limit; no silent truncation")
         audit = self.root / "requests" / (stable_hash(operation) + ".json")
+        # Include transport-added JSON instructions in the actual sent-text hash.
+        prompt_audit.update(system_sha256=hashlib.sha256(system.encode()).hexdigest(),
+                            system_bytes=len(system.encode()))
         write_json(audit, {"operation": operation, "protocol": VERIFIER_PROTOCOL_VERSION,
             "transport": p["transport"], "model": self.model, "prompt": text_payload,
-            "system": system, "request_bytes": len(body),
+            "system": system, "prompt_compilation": prompt_audit, "request_bytes": len(body),
+            "response_contract_instructions": self.response_contract_instructions,
             "enable_thinking": payload.get("enable_thinking"),
             "image_count": image_count,
             "video_count": sum(m["mime"].startswith("video/") for _, m in evidence),
@@ -1042,15 +1060,21 @@ class ConditioningVideoVerifier:
     def _evaluate(self, task, artifact):
         evidence, manifest = self.evidence(task, artifact)
         rubric, criteria, public = evaluation_definition(task)
+        from evovideo_skill.verifier_prompting import fingerprint as prompt_fingerprint
         digest = stable_hash([public, criteria, manifest, self.profile, JUDGE_SYSTEM,
                              PHYSICAL_JUDGE_SYSTEM, SCOPED_JUDGE_SYSTEM, FRAME_INPUT_INSTRUCTIONS,
-                             VERIFIER_PROTOCOL_VERSION])
+                             VERIFIER_PROTOCOL_VERSION, prompt_fingerprint()])
         from evovideo_skill.h3_api import portable_interprocess_lock
 
         with portable_interprocess_lock(self.root / "locks" / f"{digest}.lock", 3600):
             return self._judge(task, evidence, manifest, rubric, criteria, public, digest, artifact)
 
     def _observe_group(self, path, payload, evidence, operation, subset, spans):
+        from evovideo_skill.scoped_evaluation_cache import observe
+        return observe(self, path, payload, evidence, operation, subset, spans,
+                       self._observe_group_uncached)
+
+    def _observe_group_uncached(self, path, payload, evidence, operation, subset, spans):
         """Correct malformed contracts once; never retry a valid low/unknown score."""
         from evovideo_skill.verifier_facts import with_fact_contract
         subset = with_fact_contract(subset, payload.get('original_task', {}))
@@ -1133,6 +1157,25 @@ class ConditioningVideoVerifier:
             grounding_fields = grounding_output_contract(subset, spans, evidence_manifest)
             if grounding_fields:
                 prompt_data["output_contract"]["grounding_fields"] = grounding_fields
+                # The visible response skeleton must include the same fields that
+                # validation requires, including non-physical structured assessments.
+                for name, grounding in grounding_fields.items():
+                    spec = grounding.get('assessment')
+                    if not spec:
+                        continue
+                    assessment = {field: ('|'.join(spec['outcomes']) if field == 'outcome'
+                        else deepcopy(spec[field])) for field in spec['required_fields']}
+                    shape[name]['assessment'] = deepcopy(assessment)
+                    for segment in shape[name]['segments']:
+                        segment['assessment'] = deepcopy(assessment)
+            for name, rule in subset.items():
+                if rule.get('scoring_scope') == 'visible_appearance_only':
+                    shape[name]['scope_checks'] = {
+                        'appearance_status': 'stable|changed|unobservable',
+                        'structure_status': 'present|absent|unobservable',
+                        'score_basis': 'appearance|structure|insufficient_evidence'}
+                if name in scoped:
+                    shape[name]['observation_basis'] = '|'.join(OBSERVATION_BASIS)
             if scoped:
                 prompt_data["output_contract"]["observation_basis"] = {
                     "required_for": scoped, "location": "top-level of each criterion judgment",
@@ -1151,6 +1194,7 @@ class ConditioningVideoVerifier:
                 # reference answer for the new judgment.
                 prompt_data['format_feedback'] = {
                     'mode': 'fresh_evidence_reassessment',
+                    'validation_errors': deepcopy(feedback.get('validation_errors', [])),
                     'instruction': 'Judge the requested criteria afresh from the SAME task and media. '
                         'Follow output_contract completely. No previous verdict is authoritative. '
                         'Visible failures are valid low scores; insufficient visual evidence stays unknown. '
@@ -1231,7 +1275,11 @@ class ConditioningVideoVerifier:
                     failure.valid_observations = deepcopy(accepted_parsed)
                     raise failure from exc
                 # Only an explicit missing-assessment patch receives a prior response.
-                feedback = {'previous_response': raw}
+                feedback = {'previous_response': raw,
+                    # Send structural field failures, not the previous answer or
+                    # its suggested verdict, into a fresh visual reassessment.
+                    'validation_errors': [{'criterion': e['criterion'], 'issues': e['issues']}
+                        for e in errors if e['issues']]}
                 if response_contract_valid and not physical_only and errors and all(e['issues'] and all(i['code'] == 'missing_assessment_object'
                                                      for i in e['issues']) for e in errors):
                     patch_fields = assessment_patch_fields(raw, subset)
@@ -1320,6 +1368,15 @@ class ConditioningVideoVerifier:
                 if isinstance(clean_raw.get('criteria'), dict) and set(clean_raw['criteria']) == set(pending):
                     clean_raw['criteria'] = {k: v for k, v in clean_raw['criteria'].items() if k in remaining}
             try:
+                from evovideo_skill.scoped_judgment import normalize_envelope
+                normalized = normalize_envelope(clean_raw, pending, manifest)
+                if normalized != clean_raw:
+                    write_json(path.with_suffix(f'.envelope-{attempt}.json'), {
+                        'normalization': 'remove_matching_redundant_scope_metadata',
+                        'segment_id': clean_raw['segment_id'],
+                        'raw_response_path': str(raw_path),
+                        'judgment_content_changed': False})
+                clean_raw = normalized
                 checked_raw = self.validate_response_contract(clean_raw, remaining)
             except (ValueError, KeyError, TypeError) as issue:
                 if getattr(issue, 'nonretryable_evidence_conflict', False):
@@ -1513,6 +1570,9 @@ class ConditioningVideoVerifier:
                     window_observations.setdefault(k, {})[index] = rows
                 else:
                     observations[k].extend(rows)
+        # Retain the original new-call schedule plus zero-call cache resolutions.
+        # The early snapshot above remains useful if processing is interrupted.
+        write_json(folder / 'review_schedule.json', schedule)
         for name, by_window in window_observations.items():
             if criteria[name].get('host_aggregate_from_windows'):
                 observations[name] = [aggregate_source_windows(
@@ -1600,6 +1660,7 @@ class ConditioningVideoVerifier:
         from evovideo_skill.evaluation_report import processing_diagnostics
         from evovideo_skill.predicate_evidence import summary as predicate_summary
         from evovideo_skill.isolated_observations import SUPPORTED_VERSIONS as ISOLATED_VERSIONS, CONTINUITY
+        from evovideo_skill.scoped_evaluation_cache import summary as reuse_summary
         measurement_overrides = {name: {'original_definition': deepcopy(rubric.get(name)),
             'measurement': CONTINUITY, 'protocol': self.observation_protocol,
             'qualification': 'Task compliance is measured by separate pre/post/action criteria.'}
@@ -1619,6 +1680,7 @@ class ConditioningVideoVerifier:
                 "processing_summary": {state: sum(s == state for s in criterion_states.values())
                     for state in ('measured', 'not_applicable', 'insufficient_evidence', 'score_unresolved', 'identity_unresolved', 'disputed', 'invalid_response')},
                 "auto_review": review_audits, "response_format_failures": format_failures,
+                "scoped_evaluation_reuse": reuse_summary(folder),
                 "review_schedule": schedule,
                 "review_policy": auto_options["commit_policy"],
                 "sampling_policy": {"initial_repeats": self.profile["repeats"],

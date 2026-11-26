@@ -1,0 +1,159 @@
+{
+  "schema": "story350-descriptive-available-subset-snapshot-v1",
+  "version": "optimized-policy-v2 ridge_direct chosen on validation; exploratory exposed-test retest",
+  "metric": "material direct pairwise preference after frozen admission; not complete story success",
+  "rows": [
+    {
+      "split": "train_oof",
+      "N": 195,
+      "cap": 934,
+      "paired": {
+        "direct": {
+          "win": 61,
+          "loss": 0,
+          "tie": 133,
+          "unknown": 1
+        },
+        "fixed_goal": {
+          "win": 13,
+          "loss": 3,
+          "tie": 178,
+          "unknown": 1
+        },
+        "fixed_carry": {
+          "win": 25,
+          "loss": 29,
+          "tie": 135,
+          "unknown": 6
+        }
+      }
+    },
+    {
+      "split": "train_oof",
+      "N": 195,
+      "cap": 1007,
+      "paired": {
+        "direct": {
+          "win": 66,
+          "loss": 0,
+          "tie": 129,
+          "unknown": 0
+        },
+        "fixed_goal": {
+          "win": 20,
+          "loss": 4,
+          "tie": 170,
+          "unknown": 1
+        },
+        "fixed_carry": {
+          "win": 24,
+          "loss": 22,
+          "tie": 143,
+          "unknown": 6
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "N": 49,
+      "cap": 234,
+      "paired": {
+        "direct": {
+          "win": 14,
+          "loss": 0,
+          "tie": 35,
+          "unknown": 0
+        },
+        "fixed_goal": {
+          "win": 2,
+          "loss": 0,
+          "tie": 47,
+          "unknown": 0
+        },
+        "fixed_carry": {
+          "win": 5,
+          "loss": 6,
+          "tie": 38,
+          "unknown": 0
+        }
+      }
+    },
+    {
+      "split": "validation",
+      "N": 49,
+      "cap": 253,
+      "paired": {
+        "direct": {
+          "win": 13,
+          "loss": 0,
+          "tie": 36,
+          "unknown": 0
+        },
+        "fixed_goal": {
+          "win": 3,
+          "loss": 1,
+          "tie": 45,
+          "unknown": 0
+        },
+        "fixed_carry": {
+          "win": 4,
+          "loss": 5,
+          "tie": 40,
+          "unknown": 0
+        }
+      }
+    },
+    {
+      "split": "test",
+      "N": 80,
+      "cap": 383,
+      "paired": {
+        "direct": {
+          "win": 17,
+          "loss": 0,
+          "tie": 61,
+          "unknown": 2
+        },
+        "fixed_goal": {
+          "win": 5,
+          "loss": 1,
+          "tie": 74,
+          "unknown": 0
+        },
+        "fixed_carry": {
+          "win": 3,
+          "loss": 20,
+          "tie": 55,
+          "unknown": 2
+        }
+      }
+    },
+    {
+      "split": "test",
+      "N": 80,
+      "cap": 413,
+      "paired": {
+        "direct": {
+          "win": 20,
+          "loss": 0,
+          "tie": 58,
+          "unknown": 2
+        },
+        "fixed_goal": {
+          "win": 9,
+          "loss": 1,
+          "tie": 70,
+          "unknown": 0
+        },
+        "fixed_carry": {
+          "win": 3,
+          "loss": 16,
+          "tie": 59,
+          "unknown": 2
+        }
+      }
+    }
+  ],
+  "source_sha256": "7c5010631dc4dc176e77756eb4a3035ed859e176a49e678d5fd66a613a5daaed",
+  "scope": "Historical available subsets and exposed-test retest; pairwise preference is not complete-story success. Not mixed with Story550."
+}

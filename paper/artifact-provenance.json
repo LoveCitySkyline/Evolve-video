@@ -1,0 +1,1331 @@
+{
+  "schema": "evolvevideo-release-provenance-v1",
+  "artifacts": [
+    {
+      "release_file": "paper/experience/train160/atoms-02.json",
+      "source_filename": "atoms-02.json",
+      "source_sha256": "2c5086aad305958b5341ef30aa66600f3f853d14e2f6c7a5da1507a3debfc45a",
+      "release_sha256": "2c5086aad305958b5341ef30aa66600f3f853d14e2f6c7a5da1507a3debfc45a",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-03.json",
+      "source_filename": "atoms-03.json",
+      "source_sha256": "e50adad330f5c11abd17b37ec6ec62eddf61ec4132ab95f2237df6cd88098d64",
+      "release_sha256": "e50adad330f5c11abd17b37ec6ec62eddf61ec4132ab95f2237df6cd88098d64",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-04.json",
+      "source_filename": "atoms-04.json",
+      "source_sha256": "488cf378448d2d7f3c680b3167ab737e5127ee9853cbb8f85ddab7652ad849ec",
+      "release_sha256": "488cf378448d2d7f3c680b3167ab737e5127ee9853cbb8f85ddab7652ad849ec",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/common-tables.json",
+      "source_filename": "common-tables.json",
+      "source_sha256": "c795a55ef4eef6bfd77144186c9db068f71a95a3fa745e9a1d6caaf7dbafa21a",
+      "release_sha256": "11d6768ba3d28ce4530efe6f9cc481c4d38f060dc90d2e1475e61a95c40aaa54",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-08.json",
+      "source_filename": "atoms-08.json",
+      "source_sha256": "1616c1e87f49554ace646c2574d64610c7490251e5354aefedae1dd8d1dd2231",
+      "release_sha256": "1616c1e87f49554ace646c2574d64610c7490251e5354aefedae1dd8d1dd2231",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-09.json",
+      "source_filename": "atoms-09.json",
+      "source_sha256": "d6a3d42ac50bc32612bdb57c6cc31b403d825b75bb241ba2f3bb78db0195fd96",
+      "release_sha256": "d6a3d42ac50bc32612bdb57c6cc31b403d825b75bb241ba2f3bb78db0195fd96",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-05.json",
+      "source_filename": "atoms-05.json",
+      "source_sha256": "0cf29465b74cbc9d41500b1708692eb42e727824fce4041e9c3106d44e72b132",
+      "release_sha256": "0cf29465b74cbc9d41500b1708692eb42e727824fce4041e9c3106d44e72b132",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-06.json",
+      "source_filename": "atoms-06.json",
+      "source_sha256": "4e1c666878839380b048f5adffafcccfa67daec6a5d684e2a402b10a39d34094",
+      "release_sha256": "4e1c666878839380b048f5adffafcccfa67daec6a5d684e2a402b10a39d34094",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history-index.json",
+      "source_filename": "history-index.json",
+      "source_sha256": "8d8ca33b58bf4529936bb162aed1911e3a8ce8e76de0c0d0610d45626f0ef4e4",
+      "release_sha256": "525a39949a2eb317dc9e09830968c01d81e2a3990baa820a0556e857d84fe7a1",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-07.json",
+      "source_filename": "atoms-07.json",
+      "source_sha256": "de57f56244da4841017d42a9cb9ef1f7c531a1181b9ba21fdb8c51bce7a3b0e6",
+      "release_sha256": "de57f56244da4841017d42a9cb9ef1f7c531a1181b9ba21fdb8c51bce7a3b0e6",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-00.json",
+      "source_filename": "atoms-00.json",
+      "source_sha256": "3835fdf7b7fd146487a06d6444a10f40b45d04fba028b93e10dcf2d358c8c1fc",
+      "release_sha256": "3835fdf7b7fd146487a06d6444a10f40b45d04fba028b93e10dcf2d358c8c1fc",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/atoms-01.json",
+      "source_filename": "atoms-01.json",
+      "source_sha256": "36d2c73a3e847d2d343c005bd1c437b31683f8089511b8983101707149099673",
+      "release_sha256": "36d2c73a3e847d2d343c005bd1c437b31683f8089511b8983101707149099673",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-9bc51331c942__42.json",
+      "source_filename": "vbstory-9bc51331c942__42.json",
+      "source_sha256": "738850169b385f627f7af030af9c0f3f3356eb41e3166faaf2f997d9307596ac",
+      "release_sha256": "738850169b385f627f7af030af9c0f3f3356eb41e3166faaf2f997d9307596ac",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6722919c4bbf__42.json",
+      "source_filename": "vbstory-6722919c4bbf__42.json",
+      "source_sha256": "1ef6f0a00f251e50894d121d160eb6955120f25f7241d8e72b8b098a1c8d29e1",
+      "release_sha256": "1ef6f0a00f251e50894d121d160eb6955120f25f7241d8e72b8b098a1c8d29e1",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-da023587974e__42.json",
+      "source_filename": "vbstory-da023587974e__42.json",
+      "source_sha256": "d38e440a7b7ed49cfd194617f2f70dd372ba7d720fb309d056d5f583558cece9",
+      "release_sha256": "d38e440a7b7ed49cfd194617f2f70dd372ba7d720fb309d056d5f583558cece9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-0f345bd37c4d__42.json",
+      "source_filename": "vbstory-0f345bd37c4d__42.json",
+      "source_sha256": "3d03fdae53295e1cb2a1638746cc2a11815317915bfc20a8e5d7269192ce2786",
+      "release_sha256": "3d03fdae53295e1cb2a1638746cc2a11815317915bfc20a8e5d7269192ce2786",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b81f823b58c7__42.json",
+      "source_filename": "vbstory-b81f823b58c7__42.json",
+      "source_sha256": "cfb20bec109d95ea3c532d56dca91ca1442791de8bfa776aa0a714cb20f27a37",
+      "release_sha256": "cfb20bec109d95ea3c532d56dca91ca1442791de8bfa776aa0a714cb20f27a37",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c1d64b2d4cb3__42.json",
+      "source_filename": "vbstory-c1d64b2d4cb3__42.json",
+      "source_sha256": "4de737ee8f99c97ab2c5c87387af71bebfab6cff0a7c9d01ebb8ce2131c7e583",
+      "release_sha256": "4de737ee8f99c97ab2c5c87387af71bebfab6cff0a7c9d01ebb8ce2131c7e583",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-7b51dafcefd5__42.json",
+      "source_filename": "vbstory-7b51dafcefd5__42.json",
+      "source_sha256": "8c9385f0c7f05c3dbf9b94c592186ae6f3608c2c7c770fe69c27c60d0bf396ac",
+      "release_sha256": "8c9385f0c7f05c3dbf9b94c592186ae6f3608c2c7c770fe69c27c60d0bf396ac",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b8700c448ccb__42.json",
+      "source_filename": "vbstory-b8700c448ccb__42.json",
+      "source_sha256": "d84fbd0869a5c0992002cf8974e61fa8832a763a1c0d0c9dfd9a1aaca3fabf86",
+      "release_sha256": "d84fbd0869a5c0992002cf8974e61fa8832a763a1c0d0c9dfd9a1aaca3fabf86",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-21cddc516308__42.json",
+      "source_filename": "vbstory-21cddc516308__42.json",
+      "source_sha256": "177aa566002cec0e08dfb6bab227fa54cc141b09e807df4457db4d427c2d740e",
+      "release_sha256": "177aa566002cec0e08dfb6bab227fa54cc141b09e807df4457db4d427c2d740e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-1367ae5bfc2b__42.json",
+      "source_filename": "vbstory-1367ae5bfc2b__42.json",
+      "source_sha256": "0954d1a22033d0b41d336e5945ba1343647b9572c44bc22d75dbdb0af713aa64",
+      "release_sha256": "0954d1a22033d0b41d336e5945ba1343647b9572c44bc22d75dbdb0af713aa64",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-bf67bb1d4486__42.json",
+      "source_filename": "vbstory-bf67bb1d4486__42.json",
+      "source_sha256": "d75dc77fed9fafbe06aff74e0097f53d161f54e43296156bcce1a37736aba1ce",
+      "release_sha256": "d75dc77fed9fafbe06aff74e0097f53d161f54e43296156bcce1a37736aba1ce",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-e43a7ece3a36__42.json",
+      "source_filename": "vbstory-e43a7ece3a36__42.json",
+      "source_sha256": "51be272b54d850002b3e7fe94fc5c98fb2cec570c7046d47ea407e94bd289b50",
+      "release_sha256": "51be272b54d850002b3e7fe94fc5c98fb2cec570c7046d47ea407e94bd289b50",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-f0be1f306231__42.json",
+      "source_filename": "vbstory-f0be1f306231__42.json",
+      "source_sha256": "71eabf3d0082032053405ca5f3b705e5f6a4cb29490a598d8f86bc92bd0e90f5",
+      "release_sha256": "71eabf3d0082032053405ca5f3b705e5f6a4cb29490a598d8f86bc92bd0e90f5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-30de4f96dcff__42.json",
+      "source_filename": "vbstory-30de4f96dcff__42.json",
+      "source_sha256": "76109c512afcbd3b49095527c2cd2900c2d217784c2e0ff8218ccbf91861db2f",
+      "release_sha256": "76109c512afcbd3b49095527c2cd2900c2d217784c2e0ff8218ccbf91861db2f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3e4fa0e945a2__42.json",
+      "source_filename": "vbstory-3e4fa0e945a2__42.json",
+      "source_sha256": "d5e4e7c68e9aa2b4a6357046fdec818c6b06afacf047e14cfb096ad0bf5745dd",
+      "release_sha256": "d5e4e7c68e9aa2b4a6357046fdec818c6b06afacf047e14cfb096ad0bf5745dd",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-bf1623271019__42.json",
+      "source_filename": "vbstory-bf1623271019__42.json",
+      "source_sha256": "91eb3ea074fc7a9890b7a1a8ff528f45eab862af73453e6cc7512a0a6bbc2540",
+      "release_sha256": "91eb3ea074fc7a9890b7a1a8ff528f45eab862af73453e6cc7512a0a6bbc2540",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-afc27b0a44f7__42.json",
+      "source_filename": "vbstory-afc27b0a44f7__42.json",
+      "source_sha256": "1e9538c27728c59d42563f83c31a0cd3797cbfc967c5ff8aca5aebd141c85693",
+      "release_sha256": "1e9538c27728c59d42563f83c31a0cd3797cbfc967c5ff8aca5aebd141c85693",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-1f956e7ad7f1__42.json",
+      "source_filename": "vbstory-1f956e7ad7f1__42.json",
+      "source_sha256": "a04e3a4a9031c8fa199caba6ac61125e838c606518d44eaac111b4155fdd72bf",
+      "release_sha256": "a04e3a4a9031c8fa199caba6ac61125e838c606518d44eaac111b4155fdd72bf",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c59394abcd0b__42.json",
+      "source_filename": "vbstory-c59394abcd0b__42.json",
+      "source_sha256": "34e7edd56595a91d8eb45c66261671739c7ccd5469d761a7e10c7b0114f39c49",
+      "release_sha256": "34e7edd56595a91d8eb45c66261671739c7ccd5469d761a7e10c7b0114f39c49",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-8afe3c83decf__42.json",
+      "source_filename": "vbstory-8afe3c83decf__42.json",
+      "source_sha256": "0f44e03f16e38267a7d6a9854b9b280b9af40deeb64fd47d0e9d224a24a4a947",
+      "release_sha256": "0f44e03f16e38267a7d6a9854b9b280b9af40deeb64fd47d0e9d224a24a4a947",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ff337986f45e__42.json",
+      "source_filename": "vbstory-ff337986f45e__42.json",
+      "source_sha256": "411bee7cedd85340de6ebea42eff2dabb55445fd2a2befa2a56af7e4d6f4a7da",
+      "release_sha256": "411bee7cedd85340de6ebea42eff2dabb55445fd2a2befa2a56af7e4d6f4a7da",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-1a9e5490c182__42.json",
+      "source_filename": "vbstory-1a9e5490c182__42.json",
+      "source_sha256": "4ae8a575e07597683b0982ae6a341b3fe94ff94903e38766170f3bd6e5b4fe88",
+      "release_sha256": "4ae8a575e07597683b0982ae6a341b3fe94ff94903e38766170f3bd6e5b4fe88",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b8a6216463b4__42.json",
+      "source_filename": "vbstory-b8a6216463b4__42.json",
+      "source_sha256": "b0a37d61a1b142ecb2b1609b5e3366551cb0205c766e7fd44f20a5fec26fd39d",
+      "release_sha256": "b0a37d61a1b142ecb2b1609b5e3366551cb0205c766e7fd44f20a5fec26fd39d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b79439870fe9__42.json",
+      "source_filename": "vbstory-b79439870fe9__42.json",
+      "source_sha256": "3575bb7aba07fca63276d05bc50f8b97912cdc7a2e5e88d1e5adb88f497afff2",
+      "release_sha256": "3575bb7aba07fca63276d05bc50f8b97912cdc7a2e5e88d1e5adb88f497afff2",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-514615d05a77__42.json",
+      "source_filename": "vbstory-514615d05a77__42.json",
+      "source_sha256": "cf183d731e58a255c4f0976915e2977c93247ec115288f9cb8daf4a05facc85e",
+      "release_sha256": "cf183d731e58a255c4f0976915e2977c93247ec115288f9cb8daf4a05facc85e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-a0ee443ff5d5__42.json",
+      "source_filename": "vbstory-a0ee443ff5d5__42.json",
+      "source_sha256": "e9dc50c1f9611bb935c614f6ce5e19cba053b37f9a7bb0cb2aaaf8d2a8dfb812",
+      "release_sha256": "e9dc50c1f9611bb935c614f6ce5e19cba053b37f9a7bb0cb2aaaf8d2a8dfb812",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-13c130521ed7__42.json",
+      "source_filename": "vbstory-13c130521ed7__42.json",
+      "source_sha256": "1e60130d7150d84897c059c323d30c67d24e716036ee80a77ac376cc562344f7",
+      "release_sha256": "1e60130d7150d84897c059c323d30c67d24e716036ee80a77ac376cc562344f7",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-fc5e2d85810b__42.json",
+      "source_filename": "vbstory-fc5e2d85810b__42.json",
+      "source_sha256": "f6b5c2c01d446d89920f09fa0dd78deebbdaa404d324389ede4cc67b62bc08ee",
+      "release_sha256": "f6b5c2c01d446d89920f09fa0dd78deebbdaa404d324389ede4cc67b62bc08ee",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-9192d6a9b929__42.json",
+      "source_filename": "vbstory-9192d6a9b929__42.json",
+      "source_sha256": "4599f598ea2deb6db14b153db3bf3de4b31cf20353d37d6c95688b82ddfab595",
+      "release_sha256": "4599f598ea2deb6db14b153db3bf3de4b31cf20353d37d6c95688b82ddfab595",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-e25884d63f04__42.json",
+      "source_filename": "vbstory-e25884d63f04__42.json",
+      "source_sha256": "313403e9321fda3467178f4f364371ccbd57ac06edac3e20298c29f15a7c082e",
+      "release_sha256": "313403e9321fda3467178f4f364371ccbd57ac06edac3e20298c29f15a7c082e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-a4ca4f908337__42.json",
+      "source_filename": "vbstory-a4ca4f908337__42.json",
+      "source_sha256": "150b392c5f6fbd0f90db1b2a37cf8c339fe8b86a01bec93a09a41f2804cfa1ad",
+      "release_sha256": "150b392c5f6fbd0f90db1b2a37cf8c339fe8b86a01bec93a09a41f2804cfa1ad",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-89abc10c24ba__42.json",
+      "source_filename": "vbstory-89abc10c24ba__42.json",
+      "source_sha256": "f6db94d1d8abc1e04351f206c879e0bc95f1ec0ca745212419a9ad4ac0516691",
+      "release_sha256": "f6db94d1d8abc1e04351f206c879e0bc95f1ec0ca745212419a9ad4ac0516691",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-15e51c5b9726__42.json",
+      "source_filename": "vbstory-15e51c5b9726__42.json",
+      "source_sha256": "9237a9f554c10369a9bddf4ddb19b1fbaf83fc76beb26d6873c8d0cf4780868b",
+      "release_sha256": "9237a9f554c10369a9bddf4ddb19b1fbaf83fc76beb26d6873c8d0cf4780868b",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-196ce7e6f9a1__42.json",
+      "source_filename": "vbstory-196ce7e6f9a1__42.json",
+      "source_sha256": "bfc5f124044fccaea15a52af94a8e3b9e1c85200d8accb94b5225f24594d1a1b",
+      "release_sha256": "bfc5f124044fccaea15a52af94a8e3b9e1c85200d8accb94b5225f24594d1a1b",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3db2d99663e3__42.json",
+      "source_filename": "vbstory-3db2d99663e3__42.json",
+      "source_sha256": "e0cf790a547e7a86a5bbe54d452ee00cd2de6068cf3fbc63ddc9902771baedb7",
+      "release_sha256": "e0cf790a547e7a86a5bbe54d452ee00cd2de6068cf3fbc63ddc9902771baedb7",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-63371516010c__42.json",
+      "source_filename": "vbstory-63371516010c__42.json",
+      "source_sha256": "01fbf54a2040bf88e11f7b5a3ca8d1f00629a1781fb44fe580462406d9dcc599",
+      "release_sha256": "01fbf54a2040bf88e11f7b5a3ca8d1f00629a1781fb44fe580462406d9dcc599",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-1c942c9533c6__42.json",
+      "source_filename": "vbstory-1c942c9533c6__42.json",
+      "source_sha256": "e81fc377a4864e909ad5581b56b9cbdd4aeabd6887bd3afc29df22de57a2b1a9",
+      "release_sha256": "e81fc377a4864e909ad5581b56b9cbdd4aeabd6887bd3afc29df22de57a2b1a9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-4ff7ca0b5aba__42.json",
+      "source_filename": "vbstory-4ff7ca0b5aba__42.json",
+      "source_sha256": "9cfb0ba1f4fcb408bcfc4d79ac57bb501e1fca522e442101f605168e91b23549",
+      "release_sha256": "9cfb0ba1f4fcb408bcfc4d79ac57bb501e1fca522e442101f605168e91b23549",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-bf66196310d6__42.json",
+      "source_filename": "vbstory-bf66196310d6__42.json",
+      "source_sha256": "f147e282c4d52b18dee0793d3531331df7cde98f71adc62b5fb58d6983b89600",
+      "release_sha256": "f147e282c4d52b18dee0793d3531331df7cde98f71adc62b5fb58d6983b89600",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-85096d16074f__42.json",
+      "source_filename": "vbstory-85096d16074f__42.json",
+      "source_sha256": "774c721499305f973742ddbf0aa387ea7da8984c4d22ffe5686fe938748097ee",
+      "release_sha256": "774c721499305f973742ddbf0aa387ea7da8984c4d22ffe5686fe938748097ee",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-f268ecf45c24__42.json",
+      "source_filename": "vbstory-f268ecf45c24__42.json",
+      "source_sha256": "49055a3bc7a98eece1c1985e2392ff2fcfe6e59463b68307a48ff86a2819f203",
+      "release_sha256": "49055a3bc7a98eece1c1985e2392ff2fcfe6e59463b68307a48ff86a2819f203",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-00e7684c0e15__42.json",
+      "source_filename": "vbstory-00e7684c0e15__42.json",
+      "source_sha256": "b60d8dc30c44631ea301699c50aaa466ca59fdc8e9ba0ed320ff70ee30821d98",
+      "release_sha256": "b60d8dc30c44631ea301699c50aaa466ca59fdc8e9ba0ed320ff70ee30821d98",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-83d82a74a67a__42.json",
+      "source_filename": "vbstory-83d82a74a67a__42.json",
+      "source_sha256": "0559f730f112ee3fc0d7ebd61e99bb69c8bc52a6638973120caf4ca770975611",
+      "release_sha256": "0559f730f112ee3fc0d7ebd61e99bb69c8bc52a6638973120caf4ca770975611",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-feba71df9ed0__42.json",
+      "source_filename": "vbstory-feba71df9ed0__42.json",
+      "source_sha256": "1421475f554f56cc694bec57f49e2adae2c00638fd883e97ea4f34ab74950b4e",
+      "release_sha256": "1421475f554f56cc694bec57f49e2adae2c00638fd883e97ea4f34ab74950b4e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-5141cc70d73e__42.json",
+      "source_filename": "vbstory-5141cc70d73e__42.json",
+      "source_sha256": "355b66c8a5c9b4a673b0ea5ec965e75fac6a074cf69a5a565062eb7bbcbb9f7f",
+      "release_sha256": "355b66c8a5c9b4a673b0ea5ec965e75fac6a074cf69a5a565062eb7bbcbb9f7f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-dab78ca0d2dd__42.json",
+      "source_filename": "vbstory-dab78ca0d2dd__42.json",
+      "source_sha256": "6197d9a3bc86516e70bfb01259f2ed036b21022520be0060e38f718889de4196",
+      "release_sha256": "6197d9a3bc86516e70bfb01259f2ed036b21022520be0060e38f718889de4196",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-41d6f409e16d__42.json",
+      "source_filename": "vbstory-41d6f409e16d__42.json",
+      "source_sha256": "d2ee1a946b08a02650df89163e1eef300fbb49d94033d7f1736d32984fdcaa65",
+      "release_sha256": "d2ee1a946b08a02650df89163e1eef300fbb49d94033d7f1736d32984fdcaa65",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-56421536c7a3__42.json",
+      "source_filename": "vbstory-56421536c7a3__42.json",
+      "source_sha256": "55a3c3f46f96f801958190eb18eb1679a6527c8c83236b2d729d3a4d106b2e45",
+      "release_sha256": "55a3c3f46f96f801958190eb18eb1679a6527c8c83236b2d729d3a4d106b2e45",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-847fd46115c9__42.json",
+      "source_filename": "vbstory-847fd46115c9__42.json",
+      "source_sha256": "00186cd18656737214888cedd0682bf0e82b2d37b481f1bc91d9e236551ba3dc",
+      "release_sha256": "00186cd18656737214888cedd0682bf0e82b2d37b481f1bc91d9e236551ba3dc",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-0f30b524ecd6__42.json",
+      "source_filename": "vbstory-0f30b524ecd6__42.json",
+      "source_sha256": "03d4e752fad90b6fd3a2dc3a00f436736163207ab74ded129a54705518ee1385",
+      "release_sha256": "03d4e752fad90b6fd3a2dc3a00f436736163207ab74ded129a54705518ee1385",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-d52c5ce888d4__42.json",
+      "source_filename": "vbstory-d52c5ce888d4__42.json",
+      "source_sha256": "7350afd33d12a1cc1eabfea381a948d2f7aaddb46f349f3a9211e1f7f1df346d",
+      "release_sha256": "7350afd33d12a1cc1eabfea381a948d2f7aaddb46f349f3a9211e1f7f1df346d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c47e8f23e8fb__42.json",
+      "source_filename": "vbstory-c47e8f23e8fb__42.json",
+      "source_sha256": "9aa735fc1dc2925d8481a35b90a83ce3c02cd83588990a1e5fe40f1ca1932b24",
+      "release_sha256": "9aa735fc1dc2925d8481a35b90a83ce3c02cd83588990a1e5fe40f1ca1932b24",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6c0ab3ed289b__42.json",
+      "source_filename": "vbstory-6c0ab3ed289b__42.json",
+      "source_sha256": "f9180a19950aa72466707df686be3e4e7cb0d2b866db9ef23b51514947100e70",
+      "release_sha256": "f9180a19950aa72466707df686be3e4e7cb0d2b866db9ef23b51514947100e70",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-f0a58cbaca6a__42.json",
+      "source_filename": "vbstory-f0a58cbaca6a__42.json",
+      "source_sha256": "b43114eb50ea2bda4b88ba3f10c36cea1fb618a395c185e107b26c0e83a74ff7",
+      "release_sha256": "b43114eb50ea2bda4b88ba3f10c36cea1fb618a395c185e107b26c0e83a74ff7",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6a2643bb2922__42.json",
+      "source_filename": "vbstory-6a2643bb2922__42.json",
+      "source_sha256": "8c734448c62ec2fb8c5a16f14488f06f914ee0f0beb8ab2b70f760d44badbba9",
+      "release_sha256": "8c734448c62ec2fb8c5a16f14488f06f914ee0f0beb8ab2b70f760d44badbba9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-d2f9b3e62fc8__42.json",
+      "source_filename": "vbstory-d2f9b3e62fc8__42.json",
+      "source_sha256": "7ce7c8ecc3ffee683242c143399ba42210a7a648075614ff1fa6b2ddecd16163",
+      "release_sha256": "7ce7c8ecc3ffee683242c143399ba42210a7a648075614ff1fa6b2ddecd16163",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-013a582e290c__42.json",
+      "source_filename": "vbstory-013a582e290c__42.json",
+      "source_sha256": "3dc3814416c93436d77dd1a72c4218b2daf24a454ffb0b348cb57bc2592c0403",
+      "release_sha256": "3dc3814416c93436d77dd1a72c4218b2daf24a454ffb0b348cb57bc2592c0403",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-953ff581e859__42.json",
+      "source_filename": "vbstory-953ff581e859__42.json",
+      "source_sha256": "8cdd3cab9ec93473c7469e91c1206bf858d41a258c3ff3dbd8d9e3e8a41bc3db",
+      "release_sha256": "8cdd3cab9ec93473c7469e91c1206bf858d41a258c3ff3dbd8d9e3e8a41bc3db",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ae0eb0fbbbda__42.json",
+      "source_filename": "vbstory-ae0eb0fbbbda__42.json",
+      "source_sha256": "6abb5682a20449c84ad57ce5784ca7ec98817773af979ff28a31d9c9f2968e07",
+      "release_sha256": "6abb5682a20449c84ad57ce5784ca7ec98817773af979ff28a31d9c9f2968e07",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ee2aa44805b5__42.json",
+      "source_filename": "vbstory-ee2aa44805b5__42.json",
+      "source_sha256": "f27c3ca0efd032337d1cf67e931839033460b495b1d9180cdd990672ac8da9f3",
+      "release_sha256": "f27c3ca0efd032337d1cf67e931839033460b495b1d9180cdd990672ac8da9f3",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-d00795ca763a__42.json",
+      "source_filename": "vbstory-d00795ca763a__42.json",
+      "source_sha256": "9477cf5698e2fd854115eb399e3f02762866d6303ea571829deb622e7ca89039",
+      "release_sha256": "9477cf5698e2fd854115eb399e3f02762866d6303ea571829deb622e7ca89039",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-51bd21fba64c__42.json",
+      "source_filename": "vbstory-51bd21fba64c__42.json",
+      "source_sha256": "f555bf9a3a2b38cfabfd2c19664f6c6f85f4df34e2cc58859b8adaa7b5d12ae5",
+      "release_sha256": "f555bf9a3a2b38cfabfd2c19664f6c6f85f4df34e2cc58859b8adaa7b5d12ae5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-f9967ef4a069__42.json",
+      "source_filename": "vbstory-f9967ef4a069__42.json",
+      "source_sha256": "072cf7a2da0bb2ec749dcdbfca5b6c46168b870140927737174a2041d0645a26",
+      "release_sha256": "072cf7a2da0bb2ec749dcdbfca5b6c46168b870140927737174a2041d0645a26",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-547efbc38007__42.json",
+      "source_filename": "vbstory-547efbc38007__42.json",
+      "source_sha256": "1e62209825a1dd4f3dd8a81b248f57c735a8e679e4e9b9f7241764b88c77ab27",
+      "release_sha256": "1e62209825a1dd4f3dd8a81b248f57c735a8e679e4e9b9f7241764b88c77ab27",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b9e4f7cbb353__42.json",
+      "source_filename": "vbstory-b9e4f7cbb353__42.json",
+      "source_sha256": "3416b52c31d8c5f782afd618e3b9061b38277469f236f64ea1d9357d8f597509",
+      "release_sha256": "3416b52c31d8c5f782afd618e3b9061b38277469f236f64ea1d9357d8f597509",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-aed25e0e3c70__42.json",
+      "source_filename": "vbstory-aed25e0e3c70__42.json",
+      "source_sha256": "a9f59fd553a5026204254451e2d5052f92b412c5be95212f1241d059644065ef",
+      "release_sha256": "a9f59fd553a5026204254451e2d5052f92b412c5be95212f1241d059644065ef",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-167795b66b8b__42.json",
+      "source_filename": "vbstory-167795b66b8b__42.json",
+      "source_sha256": "ee8b0321060f04199ed57613958d60f8a361a888fbb61ba0be86b6234530fb73",
+      "release_sha256": "ee8b0321060f04199ed57613958d60f8a361a888fbb61ba0be86b6234530fb73",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-064bf7235ebe__42.json",
+      "source_filename": "vbstory-064bf7235ebe__42.json",
+      "source_sha256": "61985972a521fc99b5a98d44817d5134e4f20139eb938abe58dab4b9630c3322",
+      "release_sha256": "61985972a521fc99b5a98d44817d5134e4f20139eb938abe58dab4b9630c3322",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-d6e21286621a__42.json",
+      "source_filename": "vbstory-d6e21286621a__42.json",
+      "source_sha256": "aab2cebacc04ccdda5019f65a26775416efd6d38ba43b8020e8c5ab7944a2241",
+      "release_sha256": "aab2cebacc04ccdda5019f65a26775416efd6d38ba43b8020e8c5ab7944a2241",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-237ab3365842__42.json",
+      "source_filename": "vbstory-237ab3365842__42.json",
+      "source_sha256": "6f76ad53f79d3cb36bf40723aeeda2fe32f162a8d0216300cca63c4dd84c3441",
+      "release_sha256": "6f76ad53f79d3cb36bf40723aeeda2fe32f162a8d0216300cca63c4dd84c3441",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-92e81c92fffa__42.json",
+      "source_filename": "vbstory-92e81c92fffa__42.json",
+      "source_sha256": "b26fc5b4cc64033886b39dee8fba8f885115b7e5ed3222ceb9e92831908e124c",
+      "release_sha256": "b26fc5b4cc64033886b39dee8fba8f885115b7e5ed3222ceb9e92831908e124c",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-425de634994c__42.json",
+      "source_filename": "vbstory-425de634994c__42.json",
+      "source_sha256": "7760c969fff4b38ef8f980f1eb99ced88a489a3f52d970fce7de0cb248690980",
+      "release_sha256": "7760c969fff4b38ef8f980f1eb99ced88a489a3f52d970fce7de0cb248690980",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-8671e9608a72__42.json",
+      "source_filename": "vbstory-8671e9608a72__42.json",
+      "source_sha256": "3afb6e15661a485a450537499bb9194bfc8b94e01c91407f8a2302a8f54a11f5",
+      "release_sha256": "3afb6e15661a485a450537499bb9194bfc8b94e01c91407f8a2302a8f54a11f5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c6ba353bd309__42.json",
+      "source_filename": "vbstory-c6ba353bd309__42.json",
+      "source_sha256": "554b8c8192958ed11612355cff3f27acd709a35d87caadc5abea875b11aab66c",
+      "release_sha256": "554b8c8192958ed11612355cff3f27acd709a35d87caadc5abea875b11aab66c",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-2d729909344f__42.json",
+      "source_filename": "vbstory-2d729909344f__42.json",
+      "source_sha256": "d0632de1609d589a6867db9ae52620832757ef857468143a999fd22798dec777",
+      "release_sha256": "d0632de1609d589a6867db9ae52620832757ef857468143a999fd22798dec777",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-0139638a5463__42.json",
+      "source_filename": "vbstory-0139638a5463__42.json",
+      "source_sha256": "4a5488796689be767596ff361e4312ae05f7e85efc4a05fff09e77e3de6806ef",
+      "release_sha256": "4a5488796689be767596ff361e4312ae05f7e85efc4a05fff09e77e3de6806ef",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-0e61e1a17c3b__42.json",
+      "source_filename": "vbstory-0e61e1a17c3b__42.json",
+      "source_sha256": "f926f82fdb689bf329e3342171441c8a017d922d10a14097eaf2a513ffe87d64",
+      "release_sha256": "f926f82fdb689bf329e3342171441c8a017d922d10a14097eaf2a513ffe87d64",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-7d9daabbd594__42.json",
+      "source_filename": "vbstory-7d9daabbd594__42.json",
+      "source_sha256": "ff0120d95f592147f84703260dff3dfc15011f90db6eaf8269b258e127a06017",
+      "release_sha256": "ff0120d95f592147f84703260dff3dfc15011f90db6eaf8269b258e127a06017",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-5eedd282ffe6__42.json",
+      "source_filename": "vbstory-5eedd282ffe6__42.json",
+      "source_sha256": "348e1f90ab0a76a8d25e83029e94c8ca8380b722aa7c80dcb352d9ce29999bd5",
+      "release_sha256": "348e1f90ab0a76a8d25e83029e94c8ca8380b722aa7c80dcb352d9ce29999bd5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3486577cd905__42.json",
+      "source_filename": "vbstory-3486577cd905__42.json",
+      "source_sha256": "36c5748b9b3071d23800342d57942fbcab315bbf91aa467c7b263b45d648694f",
+      "release_sha256": "36c5748b9b3071d23800342d57942fbcab315bbf91aa467c7b263b45d648694f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-34e3e68e934d__42.json",
+      "source_filename": "vbstory-34e3e68e934d__42.json",
+      "source_sha256": "a111f84a3c12862d05cdb320c0db1d3f616662a656204a927557814f896c2f72",
+      "release_sha256": "a111f84a3c12862d05cdb320c0db1d3f616662a656204a927557814f896c2f72",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-efd6afc1c5c7__42.json",
+      "source_filename": "vbstory-efd6afc1c5c7__42.json",
+      "source_sha256": "2324b31ef6354efdfa5c04b98cfcd0eaa3652a5b5a4a5035d3e1ff9564a89a7a",
+      "release_sha256": "2324b31ef6354efdfa5c04b98cfcd0eaa3652a5b5a4a5035d3e1ff9564a89a7a",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-7d65a9dc04bd__42.json",
+      "source_filename": "vbstory-7d65a9dc04bd__42.json",
+      "source_sha256": "4f4463ca586f62248c0f12794f03c5c9b3c9a324d0c8ef4f643f6a2e6495243d",
+      "release_sha256": "4f4463ca586f62248c0f12794f03c5c9b3c9a324d0c8ef4f643f6a2e6495243d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-51504e458ac5__42.json",
+      "source_filename": "vbstory-51504e458ac5__42.json",
+      "source_sha256": "e431c5a5d218a07819dabbb17471f4b509719994cb6860e01e5de0e8dc7ae4c6",
+      "release_sha256": "e431c5a5d218a07819dabbb17471f4b509719994cb6860e01e5de0e8dc7ae4c6",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c7b57f9ca6de__42.json",
+      "source_filename": "vbstory-c7b57f9ca6de__42.json",
+      "source_sha256": "bb62206b622d97b8c9d58e7ed84d0f537cf92bd149744d142f73c64bf9db318a",
+      "release_sha256": "bb62206b622d97b8c9d58e7ed84d0f537cf92bd149744d142f73c64bf9db318a",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-fb63c3917df6__42.json",
+      "source_filename": "vbstory-fb63c3917df6__42.json",
+      "source_sha256": "b035c642b10c4129b42e6076fb8603015e6669db71ac726037a67210bdef89fe",
+      "release_sha256": "b035c642b10c4129b42e6076fb8603015e6669db71ac726037a67210bdef89fe",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-358650c491de__42.json",
+      "source_filename": "vbstory-358650c491de__42.json",
+      "source_sha256": "d517c089905abfe61475a47852c76cb6da3be322a6cd10ef8b4690373f92d704",
+      "release_sha256": "d517c089905abfe61475a47852c76cb6da3be322a6cd10ef8b4690373f92d704",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-02f8bdbdb8ba__42.json",
+      "source_filename": "vbstory-02f8bdbdb8ba__42.json",
+      "source_sha256": "60e9fc2d096958cafb4f5130cd6a8f64f439424b147c36d0833bf75f86bd3210",
+      "release_sha256": "60e9fc2d096958cafb4f5130cd6a8f64f439424b147c36d0833bf75f86bd3210",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-277186217c5f__42.json",
+      "source_filename": "vbstory-277186217c5f__42.json",
+      "source_sha256": "9fcfd0154c9777ffce74f86ae5dbe706c979b3a770b528645bf818f2f06851fd",
+      "release_sha256": "9fcfd0154c9777ffce74f86ae5dbe706c979b3a770b528645bf818f2f06851fd",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-a815656648ea__42.json",
+      "source_filename": "vbstory-a815656648ea__42.json",
+      "source_sha256": "63e18963664f29390fc4b29dd2b299525056dd7a14608680b07684b9adabf2c8",
+      "release_sha256": "63e18963664f29390fc4b29dd2b299525056dd7a14608680b07684b9adabf2c8",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-146c880003df__42.json",
+      "source_filename": "vbstory-146c880003df__42.json",
+      "source_sha256": "a9ba2c7a222c79934dabd48a2eaf8f2d7a0730eb24924defa34379e5b6cdb51f",
+      "release_sha256": "a9ba2c7a222c79934dabd48a2eaf8f2d7a0730eb24924defa34379e5b6cdb51f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-e5f36ec019f9__42.json",
+      "source_filename": "vbstory-e5f36ec019f9__42.json",
+      "source_sha256": "07a7d2e427f1948487f604c0704b0d0eb36fa877e76aecd3c2bc9e63f59c2f78",
+      "release_sha256": "07a7d2e427f1948487f604c0704b0d0eb36fa877e76aecd3c2bc9e63f59c2f78",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6964652a77a5__42.json",
+      "source_filename": "vbstory-6964652a77a5__42.json",
+      "source_sha256": "45c2f5e0ba8608134573d41442c55d556279a50e5668a3a2d6198e9571c9d600",
+      "release_sha256": "45c2f5e0ba8608134573d41442c55d556279a50e5668a3a2d6198e9571c9d600",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-b043d6e68c40__42.json",
+      "source_filename": "vbstory-b043d6e68c40__42.json",
+      "source_sha256": "8cc0f1263e1af04399ba280d306532a229d8f6f7f63d5362116ff290ec63490f",
+      "release_sha256": "8cc0f1263e1af04399ba280d306532a229d8f6f7f63d5362116ff290ec63490f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-428e626f22d0__42.json",
+      "source_filename": "vbstory-428e626f22d0__42.json",
+      "source_sha256": "8275313531a378481458bcb0655adcdec1d395309bc102ae7dc4ff68b28cbcab",
+      "release_sha256": "8275313531a378481458bcb0655adcdec1d395309bc102ae7dc4ff68b28cbcab",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-2b12d8a98b7e__42.json",
+      "source_filename": "vbstory-2b12d8a98b7e__42.json",
+      "source_sha256": "171b2cf02a417db6777e57c4fa2a96cc456c37723f1cce9324e7dad166474fe4",
+      "release_sha256": "171b2cf02a417db6777e57c4fa2a96cc456c37723f1cce9324e7dad166474fe4",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-76d7d595eb9c__42.json",
+      "source_filename": "vbstory-76d7d595eb9c__42.json",
+      "source_sha256": "adaa810ac5fadd23d5b11d4470cf47b21859ae06d434b527e9d81adda83b954c",
+      "release_sha256": "adaa810ac5fadd23d5b11d4470cf47b21859ae06d434b527e9d81adda83b954c",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6232afce1a50__42.json",
+      "source_filename": "vbstory-6232afce1a50__42.json",
+      "source_sha256": "6337c63e20298019ea1c3b730e2f0e4f3ffa9d6c1bd52eb7090338854d776015",
+      "release_sha256": "6337c63e20298019ea1c3b730e2f0e4f3ffa9d6c1bd52eb7090338854d776015",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-d4b484fbbbdc__42.json",
+      "source_filename": "vbstory-d4b484fbbbdc__42.json",
+      "source_sha256": "f8bc38e755af9b15a02fc92cf0046ff0d203b617c536a6d05eda32aff7545014",
+      "release_sha256": "f8bc38e755af9b15a02fc92cf0046ff0d203b617c536a6d05eda32aff7545014",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-1a58efa8f860__42.json",
+      "source_filename": "vbstory-1a58efa8f860__42.json",
+      "source_sha256": "79088880ebfaa5bed787fe2e72952f27e881190e0129e5ee56708e252bd2eef3",
+      "release_sha256": "79088880ebfaa5bed787fe2e72952f27e881190e0129e5ee56708e252bd2eef3",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-79e2298667b6__42.json",
+      "source_filename": "vbstory-79e2298667b6__42.json",
+      "source_sha256": "9dff0d2a617b24ba845b617cf4a166a97944afac5933f40e2ea7341bec8e1e0f",
+      "release_sha256": "9dff0d2a617b24ba845b617cf4a166a97944afac5933f40e2ea7341bec8e1e0f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6bed735d9b15__42.json",
+      "source_filename": "vbstory-6bed735d9b15__42.json",
+      "source_sha256": "3069b4d86071e363aa7dad34795e5a969dc4ad37b64ff9cab6cd3a008e077a17",
+      "release_sha256": "3069b4d86071e363aa7dad34795e5a969dc4ad37b64ff9cab6cd3a008e077a17",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-268d62ce600b__42.json",
+      "source_filename": "vbstory-268d62ce600b__42.json",
+      "source_sha256": "0461ece9a0d450035c0d6aeddc7564a7fa1b363509f56dbfe6becfe4ae8f655c",
+      "release_sha256": "0461ece9a0d450035c0d6aeddc7564a7fa1b363509f56dbfe6becfe4ae8f655c",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-35016d0bb776__42.json",
+      "source_filename": "vbstory-35016d0bb776__42.json",
+      "source_sha256": "4476a1a26a2b0e9f05d313539341a1ca2e748b53fa93c5db87b8ecbee46b8932",
+      "release_sha256": "4476a1a26a2b0e9f05d313539341a1ca2e748b53fa93c5db87b8ecbee46b8932",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-4ab80c876d7d__42.json",
+      "source_filename": "vbstory-4ab80c876d7d__42.json",
+      "source_sha256": "30cfba216349c33a3c7a0553f09ad282fa7555d76dff49d31e1c89c2e4cd4ba6",
+      "release_sha256": "30cfba216349c33a3c7a0553f09ad282fa7555d76dff49d31e1c89c2e4cd4ba6",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-f269e06d69c4__42.json",
+      "source_filename": "vbstory-f269e06d69c4__42.json",
+      "source_sha256": "f4912a7a8dcca13de75792243f1c7c02e62d50ec235434b244a88cdc9f122088",
+      "release_sha256": "f4912a7a8dcca13de75792243f1c7c02e62d50ec235434b244a88cdc9f122088",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-5f043bd414be__42.json",
+      "source_filename": "vbstory-5f043bd414be__42.json",
+      "source_sha256": "dc06d1c4f4f8919435f3b84881e9883ea07575c26d5501d259fcf120bb073ae6",
+      "release_sha256": "dc06d1c4f4f8919435f3b84881e9883ea07575c26d5501d259fcf120bb073ae6",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-162f126778cf__42.json",
+      "source_filename": "vbstory-162f126778cf__42.json",
+      "source_sha256": "f3663c0c1e436c9c3e2cf999dea8e3466279b00ec837f103ba9d3284039b3261",
+      "release_sha256": "f3663c0c1e436c9c3e2cf999dea8e3466279b00ec837f103ba9d3284039b3261",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-2f9950b3d9a7__42.json",
+      "source_filename": "vbstory-2f9950b3d9a7__42.json",
+      "source_sha256": "d7e3b4cb75fd3b2b57d91b93110b9d13ca340e876f1bc4df31df3cdd3fae51fd",
+      "release_sha256": "d7e3b4cb75fd3b2b57d91b93110b9d13ca340e876f1bc4df31df3cdd3fae51fd",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-e28106edb7a7__42.json",
+      "source_filename": "vbstory-e28106edb7a7__42.json",
+      "source_sha256": "22a1e40ca306e07c182db57f4da479a3e8e4fb22ba8b01dea46cf235452453a1",
+      "release_sha256": "22a1e40ca306e07c182db57f4da479a3e8e4fb22ba8b01dea46cf235452453a1",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-8e15e5360332__42.json",
+      "source_filename": "vbstory-8e15e5360332__42.json",
+      "source_sha256": "e6970ab525a613b2ddc6bcd469b94a8fae57b653d3e4969c4d6b1c7937278cb7",
+      "release_sha256": "e6970ab525a613b2ddc6bcd469b94a8fae57b653d3e4969c4d6b1c7937278cb7",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3df2151b4a7a__42.json",
+      "source_filename": "vbstory-3df2151b4a7a__42.json",
+      "source_sha256": "d3dd871a9fc1f7744d9be195f33a55464db9e620cf6d10903fcaef85900d9590",
+      "release_sha256": "d3dd871a9fc1f7744d9be195f33a55464db9e620cf6d10903fcaef85900d9590",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ef3c69d1ed42__42.json",
+      "source_filename": "vbstory-ef3c69d1ed42__42.json",
+      "source_sha256": "6211e09bd1f6027e3a228e1e2547e34c1081b539d8572a6d990c105bab1c4dd9",
+      "release_sha256": "6211e09bd1f6027e3a228e1e2547e34c1081b539d8572a6d990c105bab1c4dd9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c0be169b7fe6__42.json",
+      "source_filename": "vbstory-c0be169b7fe6__42.json",
+      "source_sha256": "920791395979e128e521012e80930bf2ab815b3975cc29298dd2dd6547c7a44d",
+      "release_sha256": "920791395979e128e521012e80930bf2ab815b3975cc29298dd2dd6547c7a44d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-90850c8dfbd3__42.json",
+      "source_filename": "vbstory-90850c8dfbd3__42.json",
+      "source_sha256": "46bb25f3176d165b64f33ecb6db85093e5fb2f856b22d60d148e40525ee79346",
+      "release_sha256": "46bb25f3176d165b64f33ecb6db85093e5fb2f856b22d60d148e40525ee79346",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-2bf1e972d165__42.json",
+      "source_filename": "vbstory-2bf1e972d165__42.json",
+      "source_sha256": "bcf119c6673951ea9ab5605a26bfe60e62b11c80083da9d6e002b2ea27229f19",
+      "release_sha256": "bcf119c6673951ea9ab5605a26bfe60e62b11c80083da9d6e002b2ea27229f19",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-36c6e0fe53b8__42.json",
+      "source_filename": "vbstory-36c6e0fe53b8__42.json",
+      "source_sha256": "3feffc5fd5bd43fad47ab3aa570ea01850eb48a76c9f54f1c86afba8222c5089",
+      "release_sha256": "3feffc5fd5bd43fad47ab3aa570ea01850eb48a76c9f54f1c86afba8222c5089",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6f9b529b09be__42.json",
+      "source_filename": "vbstory-6f9b529b09be__42.json",
+      "source_sha256": "d9cd1a49982aab531e8733070520f582f092b8043ddf581e92e071ece0c437ca",
+      "release_sha256": "d9cd1a49982aab531e8733070520f582f092b8043ddf581e92e071ece0c437ca",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3c3bf0c255e3__42.json",
+      "source_filename": "vbstory-3c3bf0c255e3__42.json",
+      "source_sha256": "1b03fe48135ff93d87fe49af362ab05b2e0c67c1f3c8f3ac8d35d29dec884359",
+      "release_sha256": "1b03fe48135ff93d87fe49af362ab05b2e0c67c1f3c8f3ac8d35d29dec884359",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-cb8bc657209f__42.json",
+      "source_filename": "vbstory-cb8bc657209f__42.json",
+      "source_sha256": "9247ff83332afd9fc373d7b34ab5e9881e527e25eb0764d0deb259f7451e987e",
+      "release_sha256": "9247ff83332afd9fc373d7b34ab5e9881e527e25eb0764d0deb259f7451e987e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-308301fb06e9__42.json",
+      "source_filename": "vbstory-308301fb06e9__42.json",
+      "source_sha256": "7335e575a1486cf45ff5c1dbe8f00e758143aa8544ff56d56ceccbedb0e08175",
+      "release_sha256": "7335e575a1486cf45ff5c1dbe8f00e758143aa8544ff56d56ceccbedb0e08175",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-82b2c4322be2__42.json",
+      "source_filename": "vbstory-82b2c4322be2__42.json",
+      "source_sha256": "adaa34c8c2a4c04e79e32f5d85ce8f87b5e510aec9739f6f42617280b7b9a34f",
+      "release_sha256": "adaa34c8c2a4c04e79e32f5d85ce8f87b5e510aec9739f6f42617280b7b9a34f",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c26b68f46a74__42.json",
+      "source_filename": "vbstory-c26b68f46a74__42.json",
+      "source_sha256": "f7cb4be529451563a150bc79ebbb75c49d152881cce6a2c4e8ba0894960abc3d",
+      "release_sha256": "f7cb4be529451563a150bc79ebbb75c49d152881cce6a2c4e8ba0894960abc3d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c2ce0bb7ba2d__42.json",
+      "source_filename": "vbstory-c2ce0bb7ba2d__42.json",
+      "source_sha256": "ecb1c621f4919411bcbec9b6402d199ab249fe2d42108848fc2be9c23e319c32",
+      "release_sha256": "ecb1c621f4919411bcbec9b6402d199ab249fe2d42108848fc2be9c23e319c32",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-a22f4d79b88c__42.json",
+      "source_filename": "vbstory-a22f4d79b88c__42.json",
+      "source_sha256": "f2e26154063772d066702a998c09c5bdd27e3721630e9f8544e2b2a46f241912",
+      "release_sha256": "f2e26154063772d066702a998c09c5bdd27e3721630e9f8544e2b2a46f241912",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-bb4e8b600d25__42.json",
+      "source_filename": "vbstory-bb4e8b600d25__42.json",
+      "source_sha256": "090e0d37e824022fd9496724295f37b9c2004435beee8d722f02416fc7aca198",
+      "release_sha256": "090e0d37e824022fd9496724295f37b9c2004435beee8d722f02416fc7aca198",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-7d0286520438__42.json",
+      "source_filename": "vbstory-7d0286520438__42.json",
+      "source_sha256": "738c0fbc063f0fb9652935acd7a1f74585e14d685c718ad675b9c9981c025680",
+      "release_sha256": "738c0fbc063f0fb9652935acd7a1f74585e14d685c718ad675b9c9981c025680",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ba3272344bbb__42.json",
+      "source_filename": "vbstory-ba3272344bbb__42.json",
+      "source_sha256": "95a50d070699fdf5b6de70292e4492bbaa8b563b7933e619246f130feb13add0",
+      "release_sha256": "95a50d070699fdf5b6de70292e4492bbaa8b563b7933e619246f130feb13add0",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-aebf88dd2b75__42.json",
+      "source_filename": "vbstory-aebf88dd2b75__42.json",
+      "source_sha256": "e35b0f0c4163df602db00290723f699622b41ff2d87e312308f9cfac8f8b2ca1",
+      "release_sha256": "e35b0f0c4163df602db00290723f699622b41ff2d87e312308f9cfac8f8b2ca1",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3686b6ba7f02__42.json",
+      "source_filename": "vbstory-3686b6ba7f02__42.json",
+      "source_sha256": "f0aed7e25af043b005c4fb18d6de93003ab6638ed9cdc49d45680487e3d55238",
+      "release_sha256": "f0aed7e25af043b005c4fb18d6de93003ab6638ed9cdc49d45680487e3d55238",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-fcde2b2edba5__42.json",
+      "source_filename": "vbstory-fcde2b2edba5__42.json",
+      "source_sha256": "b5cebab6a53be4ca30b549259841570aa6cc58569dcaf865c67213971d4ed894",
+      "release_sha256": "b5cebab6a53be4ca30b549259841570aa6cc58569dcaf865c67213971d4ed894",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-5616ab8a8a79__42.json",
+      "source_filename": "vbstory-5616ab8a8a79__42.json",
+      "source_sha256": "9dd7007b2b0607366701a8e6c8d470783916b312469b5e414f6469d93238b73d",
+      "release_sha256": "9dd7007b2b0607366701a8e6c8d470783916b312469b5e414f6469d93238b73d",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-47afad612b1f__42.json",
+      "source_filename": "vbstory-47afad612b1f__42.json",
+      "source_sha256": "6414ac5b34b540185386d439b540a13ab3fa76ea0a9b5f89625b2caeb7d21fb9",
+      "release_sha256": "6414ac5b34b540185386d439b540a13ab3fa76ea0a9b5f89625b2caeb7d21fb9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-cc70a361872d__42.json",
+      "source_filename": "vbstory-cc70a361872d__42.json",
+      "source_sha256": "962dddb9e45eebc95698fdebd5fea00f941864427422e29ca3c110c01fd7630b",
+      "release_sha256": "962dddb9e45eebc95698fdebd5fea00f941864427422e29ca3c110c01fd7630b",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-c788d4074929__42.json",
+      "source_filename": "vbstory-c788d4074929__42.json",
+      "source_sha256": "5c89a78a882f39a623f2abe197a5009b5b02a59adf34b979a93874ac2b8e75ec",
+      "release_sha256": "5c89a78a882f39a623f2abe197a5009b5b02a59adf34b979a93874ac2b8e75ec",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-00f794521aff__42.json",
+      "source_filename": "vbstory-00f794521aff__42.json",
+      "source_sha256": "7abc38114963f5f4cc46020a8d9ed21b267c99f368944ede4a7ef3bf07736947",
+      "release_sha256": "7abc38114963f5f4cc46020a8d9ed21b267c99f368944ede4a7ef3bf07736947",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-63156aad1569__42.json",
+      "source_filename": "vbstory-63156aad1569__42.json",
+      "source_sha256": "879017621cfbc4c526d2c671907c847ea62762426917b2302c1063fdbd84e589",
+      "release_sha256": "879017621cfbc4c526d2c671907c847ea62762426917b2302c1063fdbd84e589",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-ab36e8434472__42.json",
+      "source_filename": "vbstory-ab36e8434472__42.json",
+      "source_sha256": "8a9407dfaf5ca89991b76da6cfe78669dd36c505b7ee8d6ecb9a8595f1637470",
+      "release_sha256": "8a9407dfaf5ca89991b76da6cfe78669dd36c505b7ee8d6ecb9a8595f1637470",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-6cc158859954__42.json",
+      "source_filename": "vbstory-6cc158859954__42.json",
+      "source_sha256": "24431ae98fa7e6e901578439f58111beda5b5fcdf2e29824c2dfcfd173101fa8",
+      "release_sha256": "24431ae98fa7e6e901578439f58111beda5b5fcdf2e29824c2dfcfd173101fa8",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-779e7f2dd211__42.json",
+      "source_filename": "vbstory-779e7f2dd211__42.json",
+      "source_sha256": "33c3b72a4d37229937a9fc51b4aad03bb6473c89dd36019157f67c520a7034dc",
+      "release_sha256": "33c3b72a4d37229937a9fc51b4aad03bb6473c89dd36019157f67c520a7034dc",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-adcfbac10db2__42.json",
+      "source_filename": "vbstory-adcfbac10db2__42.json",
+      "source_sha256": "a40c5b1bfbfb1430b4b340b6a75882ff442b0d3d492cbf0f373cb2e1b0591dcc",
+      "release_sha256": "a40c5b1bfbfb1430b4b340b6a75882ff442b0d3d492cbf0f373cb2e1b0591dcc",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-284265a65dd7__42.json",
+      "source_filename": "vbstory-284265a65dd7__42.json",
+      "source_sha256": "7591b2bd72befd7dde361a7eae8e6a36cfb543b6ea01809177bb2b6af0f13495",
+      "release_sha256": "7591b2bd72befd7dde361a7eae8e6a36cfb543b6ea01809177bb2b6af0f13495",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-06dbd47ef9d4__42.json",
+      "source_filename": "vbstory-06dbd47ef9d4__42.json",
+      "source_sha256": "f942a4ebe4e0d6b9a2f4eee729e1a2f4a779fe1e88b4c70046e24d9b6b1f1fae",
+      "release_sha256": "f942a4ebe4e0d6b9a2f4eee729e1a2f4a779fe1e88b4c70046e24d9b6b1f1fae",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-dbc8871c655c__42.json",
+      "source_filename": "vbstory-dbc8871c655c__42.json",
+      "source_sha256": "a555a97b3e8f18948fe28bcc148b5aa1d80148bef0499d917ce4a62dddef2136",
+      "release_sha256": "a555a97b3e8f18948fe28bcc148b5aa1d80148bef0499d917ce4a62dddef2136",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-7785df0782f0__42.json",
+      "source_filename": "vbstory-7785df0782f0__42.json",
+      "source_sha256": "9f36765aa80fd1ba7a54bbb8beaa14fefc3c61bfbdc4f0c6c61d493c38dd589e",
+      "release_sha256": "9f36765aa80fd1ba7a54bbb8beaa14fefc3c61bfbdc4f0c6c61d493c38dd589e",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-26cd74edd148__42.json",
+      "source_filename": "vbstory-26cd74edd148__42.json",
+      "source_sha256": "5d368771f59b32981a1547f1ff58b2f1ed009f9227dd7420c7486f080236fe26",
+      "release_sha256": "5d368771f59b32981a1547f1ff58b2f1ed009f9227dd7420c7486f080236fe26",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-62c132433409__42.json",
+      "source_filename": "vbstory-62c132433409__42.json",
+      "source_sha256": "845393c04bd59c3485dac8e6298883c77e6c0890ed6f182f1edcd8922eb1c978",
+      "release_sha256": "845393c04bd59c3485dac8e6298883c77e6c0890ed6f182f1edcd8922eb1c978",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-cef56dba4230__42.json",
+      "source_filename": "vbstory-cef56dba4230__42.json",
+      "source_sha256": "080b1e0b9c88b3908795ecbd6691403734855e5560602c696c7b4510dfa52613",
+      "release_sha256": "080b1e0b9c88b3908795ecbd6691403734855e5560602c696c7b4510dfa52613",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-8423d29016cf__42.json",
+      "source_filename": "vbstory-8423d29016cf__42.json",
+      "source_sha256": "391febc16ff265be9643ab18f3ef0bcf158c495f37c4092806aa46b4319e62f4",
+      "release_sha256": "391febc16ff265be9643ab18f3ef0bcf158c495f37c4092806aa46b4319e62f4",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-5b90ce88f96e__42.json",
+      "source_filename": "vbstory-5b90ce88f96e__42.json",
+      "source_sha256": "2e3ee7a1fd8164164a34e6c8986f1fa1f83b2162a1a4b4a6caa718f450ed8403",
+      "release_sha256": "2e3ee7a1fd8164164a34e6c8986f1fa1f83b2162a1a4b4a6caa718f450ed8403",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-a9acc1ded685__42.json",
+      "source_filename": "vbstory-a9acc1ded685__42.json",
+      "source_sha256": "9a0d8beee799701e3ea061b5bce6ffb7076bd6aa2f5a9caf1c9d44ac01e65a15",
+      "release_sha256": "9a0d8beee799701e3ea061b5bce6ffb7076bd6aa2f5a9caf1c9d44ac01e65a15",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-512738161b2a__42.json",
+      "source_filename": "vbstory-512738161b2a__42.json",
+      "source_sha256": "a2df4bd9cbd966cb1a363f25b9748fb8929cdf948a6bc98c41602116f34f1807",
+      "release_sha256": "a2df4bd9cbd966cb1a363f25b9748fb8929cdf948a6bc98c41602116f34f1807",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-4b5868c18607__42.json",
+      "source_filename": "vbstory-4b5868c18607__42.json",
+      "source_sha256": "7bfbf89e54a1dcdcf1ebc3b9655efb4064f827a6c896b2c29cdf50ee2c2f44f3",
+      "release_sha256": "7bfbf89e54a1dcdcf1ebc3b9655efb4064f827a6c896b2c29cdf50ee2c2f44f3",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-cb7061f23f1c__42.json",
+      "source_filename": "vbstory-cb7061f23f1c__42.json",
+      "source_sha256": "8ba98ed55f3727e0104cba77dfe5ebc53a941582563a70a1c4178c3731cfa8b5",
+      "release_sha256": "8ba98ed55f3727e0104cba77dfe5ebc53a941582563a70a1c4178c3731cfa8b5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-3171d89ad005__42.json",
+      "source_filename": "vbstory-3171d89ad005__42.json",
+      "source_sha256": "cfcca670c72d1ae13c45231629d729adb32aed5bf699674dfaa3f305e4757bb5",
+      "release_sha256": "cfcca670c72d1ae13c45231629d729adb32aed5bf699674dfaa3f305e4757bb5",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-090a3f475885__42.json",
+      "source_filename": "vbstory-090a3f475885__42.json",
+      "source_sha256": "994f3d619402d4f283c819d871917b254a54423e741dcc666ddba5b1ba29b3de",
+      "release_sha256": "994f3d619402d4f283c819d871917b254a54423e741dcc666ddba5b1ba29b3de",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-abbcf535b0f0__42.json",
+      "source_filename": "vbstory-abbcf535b0f0__42.json",
+      "source_sha256": "f5b2c05ef69fe413555053970bca67fec635d9201b0d6d5df7a245bf049db6b9",
+      "release_sha256": "f5b2c05ef69fe413555053970bca67fec635d9201b0d6d5df7a245bf049db6b9",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-aa6ec2715d99__42.json",
+      "source_filename": "vbstory-aa6ec2715d99__42.json",
+      "source_sha256": "1c402acc6a0a35fbc321863f21376f80fe82d8aec9808262a3aefa28ad901161",
+      "release_sha256": "1c402acc6a0a35fbc321863f21376f80fe82d8aec9808262a3aefa28ad901161",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-30b649cd5b95__42.json",
+      "source_filename": "vbstory-30b649cd5b95__42.json",
+      "source_sha256": "d3a2beb129c1f05df0eecd2ab44dc08de6c1cd71997de01c2d3736cf42e4800a",
+      "release_sha256": "d3a2beb129c1f05df0eecd2ab44dc08de6c1cd71997de01c2d3736cf42e4800a",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/experience/train160/history/vbstory-8e7e8a6f9ac3__42.json",
+      "source_filename": "vbstory-8e7e8a6f9ac3__42.json",
+      "source_sha256": "83437c307a47f753bad8d65822ac836c487ebf26d651063e02805f8a14cb83bd",
+      "release_sha256": "83437c307a47f753bad8d65822ac836c487ebf26d651063e02805f8a14cb83bd",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/prompts/router_train_oof.txt",
+      "source_filename": "POLICY.txt",
+      "source_sha256": "383e4cfdc9dae2bc51d79e5f0c0a01c927693958173647c4414b691ab5fe7e79",
+      "release_sha256": "383e4cfdc9dae2bc51d79e5f0c0a01c927693958173647c4414b691ab5fe7e79",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "paper/prompts/router_heldout.txt",
+      "source_filename": "POLICY.txt",
+      "source_sha256": "96547adfc78a5ba5baf837762872df0043d782636f565aa174e78a5efdc19d8e",
+      "release_sha256": "96547adfc78a5ba5baf837762872df0043d782636f565aa174e78a5efdc19d8e",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "src/evovideo_skill/paper/producer_contract.py",
+      "source_filename": "producer_contract.py",
+      "source_sha256": "1ec93cba009d2e27ad148dee0931cb9c87a3a2b88c6a8278e09cd03000f9d8f1",
+      "release_sha256": "1ec93cba009d2e27ad148dee0931cb9c87a3a2b88c6a8278e09cd03000f9d8f1",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "tests/test_paper_producer_contract.py",
+      "source_filename": "test_producer_contract.py",
+      "source_sha256": "ffb81d0a4233544a0a285ee1353c063849934de2355ec080a1c5adb854b1cd08",
+      "release_sha256": "7310a9dd97299557e0985056a6482ea60360666233afaa13b118929166019bfa",
+      "transformation": "Only import path changed to packaged producer_contract; original six tests unchanged"
+    },
+    {
+      "release_file": "src/evovideo_skill/paper/frozen_admission.py",
+      "source_filename": "frozen_assessment.py",
+      "source_sha256": "1e9ceb576badd56cee5d17ea26b36c6ba722a904246c7c4642d5e906d20c3290",
+      "release_sha256": "1e9ceb576badd56cee5d17ea26b36c6ba722a904246c7c4642d5e906d20c3290",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "src/evovideo_skill/paper/frozen_aggregate.py",
+      "source_filename": "score_heldout.py",
+      "source_sha256": "06e8533ea0d2663d5a066bfbb860b7be183312329ea5634370c34f79ab456fb2",
+      "release_sha256": "691298ef11070d56edc27b57de329430e699d679c9dbed89c6b9f9130ab3f89b",
+      "transformation": "AST-selected original function source: need/endpoint/metric_bounds/summarize; imports only; no formula changes"
+    },
+    {
+      "release_file": "paper/results/fixed_endpoints.json",
+      "source_filename": "report.json",
+      "source_sha256": "ed911c6aaa19374b9dc73f6d78a0a216767ce2eb866c3d816988c43bf3edd060",
+      "release_sha256": "a8aeffeeb10c0b1a33ca80cfb518fe181fb86e8e8ae90b14189005a351674682",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/results/validation.json",
+      "source_filename": "validation-new-admitted-result.json",
+      "source_sha256": "e509678d3d8978a586b9046c404171b5315132ebd6d178389d55051b70fd15b4",
+      "release_sha256": "808d09d33f400241e29cf0142d4e9418100ac6c3007deead247db6184dae6b20",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/results/test.json",
+      "source_filename": "test-new-admitted-result.json",
+      "source_sha256": "03faf889c15f1430a17639c025db7f8081212afe4397ea3727b3dc2dcc3c86e3",
+      "release_sha256": "e1bba81523333a1bd6e383794575b441477fadfe8a4eeed7d9d4822c8610199b",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "paper/results/comparison.json",
+      "source_filename": "final-comparison-result.json",
+      "source_sha256": "02e08a96a3089ae8e20192108a484e6ab1b09ffea242a5710c2bfea73266f82e",
+      "release_sha256": "e2db5ae8be45bfe89a609324f18fab89638427cc0efe1933853a667bfe8dc3f7",
+      "transformation": "JSON canonicalization and storage-path redaction only; observations and labels unchanged"
+    },
+    {
+      "release_file": "benchmarks/story550/train.jsonl",
+      "source_filename": "train.jsonl",
+      "source_sha256": "f14a3e7a0067f9576e3392b930ef5f1e385967c0fa1e2ee3034ef96de3e025e9",
+      "release_sha256": "f14a3e7a0067f9576e3392b930ef5f1e385967c0fa1e2ee3034ef96de3e025e9",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "benchmarks/story550/validation.jsonl",
+      "source_filename": "validation.jsonl",
+      "source_sha256": "982654c5459630a1950bfab110006889ec5e98bb698adcb35e3bd172bfabc5e5",
+      "release_sha256": "982654c5459630a1950bfab110006889ec5e98bb698adcb35e3bd172bfabc5e5",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "benchmarks/story550/test.jsonl",
+      "source_filename": "test.jsonl",
+      "source_sha256": "54d3cd8dc1760e7d9ea29c4f6f92d555bb61757d9e4d5ba9843c0636e4c6d2f1",
+      "release_sha256": "54d3cd8dc1760e7d9ea29c4f6f92d555bb61757d9e4d5ba9843c0636e4c6d2f1",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "benchmarks/story550/LICENSE",
+      "source_filename": "LICENSE",
+      "source_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "release_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "benchmarks/story550/score_judgments.py",
+      "source_filename": "score_judgments.py",
+      "source_sha256": "724a210d4246b11723c56f7f6e74fb484f3b2a02cd00f3a284b9f24c598a9eee",
+      "release_sha256": "724a210d4246b11723c56f7f6e74fb484f3b2a02cd00f3a284b9f24c598a9eee",
+      "transformation": "exact_bytes"
+    },
+    {
+      "release_file": "src/evovideo_skill/paper/story350_policy.py",
+      "source_filename": "optimized-policy-v2-core.py",
+      "source_sha256": "09a2ba4e97e7217516635ea40eadaef95657ff49759f63d3a402b7c795353b8b",
+      "release_sha256": "09a2ba4e97e7217516635ea40eadaef95657ff49759f63d3a402b7c795353b8b",
+      "transformation": "exact_bytes; historical Story350 pure policy, not Story550 controller"
+    },
+    {
+      "release_file": "paper/results/story350_available_snapshot.json",
+      "source_filename": "story350-story550-gain-summary.json",
+      "source_sha256": "7c5010631dc4dc176e77756eb4a3035ed859e176a49e678d5fd66a613a5daaed",
+      "release_sha256": "dc7ca2ad8d165161d6c69f35e1aef8544ee342239a726bbfc8a7b8ead1c19dbd",
+      "transformation": "Only original Story350 metric/version/rows projected; no numerical changes"
+    }
+  ],
+  "new_labels": 0,
+  "new_generation": 0,
+  "private_runtime_files_included": false
+}

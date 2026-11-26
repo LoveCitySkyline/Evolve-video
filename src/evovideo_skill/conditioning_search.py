@@ -17,6 +17,7 @@ from evovideo_skill.graph_skill import ToolPathGraph
 from evovideo_skill.research_protocol import decode_graph, graph_payload, generation_credits, validate_candidate
 from evovideo_skill.research_subgraphs import stable_hash
 from evovideo_skill.conditioning_cost import cost_options, profile, penalty, delta
+from evovideo_skill import conditioning_evidence as dimensional
 
 
 DEFAULTS = {
@@ -185,7 +186,8 @@ class SignedInteractionGraph:
                           lambda e: e.get("transfer_factors") == transfer_keys))
         mean = sum(p["mean"] for p in parts)
         uncertainty = sum(p["uncertainty"] for p in parts)
-        return {"predicted_gain_from_anchor": mean, "uncertainty": uncertainty,
+        bounded = dimensional.predict(self, descriptors, options)
+        return {"dimension_evidence": bounded, "predicted_gain_from_anchor": mean, "uncertainty": uncertainty,
                 "acquisition": mean + options["exploration_beta"] * uncertainty,
                 "terms": parts, "exact_terms": sum(p["source"] == "exact" for p in parts),
                 "backoff_terms": sum(p["source"] == "structural_backoff" for p in parts),
@@ -203,12 +205,27 @@ class SignedInteractionGraph:
             return {"cost_task_support": len(by_task), "cost_means": {
                 k: statistics.mean(statistics.mean(row[k] for row in rows) for rows in by_task.values())
                 for k in ("calls", "generated_seconds", "cost_penalty_delta", "net_gain")} if by_task else None}
-        nodes = [{"factor_id": key, "descriptor": {k: v for k, v in entry.items() if k != "observations"},
-                  **self.estimate(entry, options), **costs(entry)} for key, entry in sorted(self.data["nodes"].items())
+        nodes = [{"factor_id": key, "descriptor": {k: v for k, v in entry.items() if k not in {"observations", "bounded_observations"}},
+                  **self.estimate(entry, options), **costs(entry),
+                  "dimension_evidence": dimensional.summarize(entry.get("bounded_observations", {}))}
+                 for key, entry in sorted(self.data["nodes"].items())
                  if context is None or entry["context"] == context]
         ids = {n["factor_id"] for n in nodes}
-        edges = [{"edge_id": key, "factors": entry["factors"], **self.estimate(entry, options), **costs(entry)}
+        edges = [{"edge_id": key, "factors": entry["factors"], **self.estimate(entry, options), **costs(entry),
+                  "dimension_evidence": dimensional.summarize(entry.get("bounded_observations", {}))}
                  for key, entry in sorted(self.data["edges"].items()) if set(entry["factors"]) <= ids]
+        for row in nodes + edges:
+            bounded = row.get('dimension_evidence')
+            if bounded:
+                row['mean'] = bounded['quality']['mean']
+                row['metric_means'] = bounded['measured_metric_gains']
+                row['quality_bounds'] = [bounded['quality']['lower'], bounded['quality']['upper']]
+                row['task_support'] = bounded['task_support']
+                cost = bounded.get('cost')
+                if cost:
+                    row['cost_means'] = {**cost, 'net_gain': cost['net_gain_lower'] if
+                        cost['net_gain_lower'] == cost['net_gain_upper'] else None}
+                    row['cost_task_support'] = bounded['task_support']
         return {"nodes": nodes, "edges": edges, "version": self.data["version"],
                 "unresolved_experiments": list(self.data.get('unresolved', {}).values()),
                 "unresolved_count": len(self.data.get('unresolved', {})),
@@ -302,12 +319,33 @@ def select_pair(task, parent, anchor, factors, records, evidence, executor, conf
                 prediction["acquisition"] -= deployment_penalty + objective["experiment_weight"] * experiment_cost
             from evovideo_skill import conditioning_bargaining as bargaining
             if bargaining.options(config)['enabled']:
-                negotiation = bargaining.acquisition(records, prediction, joint_cost,
-                    graph_payload(parent) == graph_payload(anchor), config)
-                if 'cost:over_budget' in negotiation['optimistic']['violations']:
-                    raise ValueError('joint graph exceeds bargaining deployment cost limits')
-                prediction['bargaining'] = negotiation
-                prediction['acquisition'] = negotiation['acquisition']
+                if any(r.get('status') == 'evidence_incomplete' for r in records):
+                    # A missing parent objective is not a zero bargaining score.
+                    # Use the existing exploration/cost heuristic, never claim a
+                    # measured bargaining gain. Hard deployment caps still apply.
+                    o = bargaining.options(config)
+                    if (joint_cost['normalized_calls'] > o['max_call_ratio'] or
+                            joint_cost['normalized_seconds'] > o['max_second_ratio']):
+                        raise ValueError('joint graph exceeds bargaining deployment cost limits')
+                    prediction['bargaining'] = {'status': 'unresolved_parent', 'gain': None,
+                        'qualification': 'Exploration/cold-cost ranking only; incomplete parent has no bargaining score.'}
+                else:
+                    negotiation = bargaining.acquisition(records, prediction, joint_cost,
+                        graph_payload(parent) == graph_payload(anchor), config)
+                    if 'cost:over_budget' in negotiation['optimistic']['violations']:
+                        raise ValueError('joint graph exceeds bargaining deployment cost limits')
+                    prediction['bargaining'] = negotiation
+                    prediction['acquisition'] = negotiation['acquisition']
+            bounded = prediction.get('dimension_evidence')
+            if bounded is not None:
+                schedule = dimensional.acquisition(bounded, config)
+                prediction['dimension_acquisition'] = schedule
+                # This replaces only exploration ranking, after all hard cost gates.
+                # It does not enter paired_effect, preservation, KS winner or admission.
+                prediction['acquisition_before_dimension_learning'] = prediction['acquisition']
+                prediction['acquisition'] = schedule['index']
+                if objective['enabled']:
+                    prediction['acquisition'] -= deployment_penalty + objective['experiment_weight'] * experiment_cost
             affected = set(repair["impact"]["affected_nodes"])
             affected_calls, affected_seconds = generation_credits(task,
                 ToolPathGraph("affected", "affected", "", [], [n for n in joint.nodes if n.node_id in affected], []))

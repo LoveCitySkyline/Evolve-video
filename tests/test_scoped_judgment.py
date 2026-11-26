@@ -171,7 +171,11 @@ class ScopedJudgmentTests(unittest.TestCase):
                 with patch.dict(os.environ, {'TEST_KEY': 'test'}), patch('urllib.request.urlopen', side_effect=send):
                     verifier.request(prompt, [], 'wire')
                 system = bodies[0]['messages'][0]['content'] if transport == 'dashscope_video' else bodies[0]['system_instruction']['parts'][0]['text']
-                self.assertTrue(system.startswith(SCOPED_JUDGE_SYSTEM))
+                from evovideo_skill.verifier_prompting import COMMON, SCOPED
+                self.assertTrue(system.startswith(COMMON))
+                self.assertIn(SCOPED, system)
+                self.assertIn('Wrong story states', system)
+                self.assertNotIn('SECRET_TARGET', json.dumps(bodies[0]))
                 self.assertNotIn('EACH required segment', system)
 
 

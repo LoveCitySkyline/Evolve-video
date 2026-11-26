@@ -1,8 +1,14 @@
 name: tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   offline:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       matrix:
         python-version: ['3.10', '3.12']
@@ -15,4 +21,18 @@ jobs:
       - run: python -m pip install -e '.[video]'
       - run: python -m unittest discover -s tests
       - run: python scripts/check_story_contracts.py
-      - run: python -m evovideo_skill.conditioning_runner --config configs/conditioning_graph_search_smoke.json --smoke --output-dir outputs/ci_smoke
+      - run: python scripts/check_release.py
+      - run: evovideo-paper price examples/paper/conditioning_graph.json
+      - run: evovideo-paper score examples/paper/labels.json
+      - run: python scripts/reproduce_paper_tables.py --output-dir outputs/ci_tables
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m build
+      - run: python -m twine check dist/*

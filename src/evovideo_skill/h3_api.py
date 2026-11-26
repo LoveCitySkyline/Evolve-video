@@ -481,8 +481,8 @@ class H3GenerationTool(VideoTool):
             if not isinstance(shot, dict) or not isinstance(shot.get("prompt"), str) or not shot["prompt"].strip():
                 raise VideoApiError("Every H3 shot needs a nonempty prompt")
             from evovideo_skill.story_generation import shot_prompt
-            prompt, shot_contract = shot_prompt(task, index)
             duration = config.get("duration_seconds", shot.get("duration_seconds", task.duration_seconds))
+            prompt, shot_contract = shot_prompt(task, index, duration_seconds=duration)
         elif task.metadata.get("h3_shots"):
             prompt += "\nShared constraints: " + str(task.metadata.get("h3_global_constraints", ""))
             prompt += "\nRequested shots: " + json.dumps(task.metadata["h3_shots"], ensure_ascii=False)

@@ -273,6 +273,9 @@ class H3ExecutorTests(unittest.TestCase):
         self.assertIn('shallow bowl',prompt)
         self.assertNotIn('one long clay rope',prompt)
         self.assertEqual(result.metadata['h3_shot_contract']['shot_index'],2)
+        self.assertIn('Requested clip duration: 4 seconds.', prompt)
+        self.assertEqual(result.metadata['h3_shot_contract']['requested_duration_seconds'], 4)
+        self.assertEqual(next(c[2]['duration'] for c in self.http.calls if c[0]=='POST'), 4)
 
     def test_long_direct_baseline_is_explicit_independent_shot_calls(self):
         task = replace(self.task, duration_seconds=16, metadata={

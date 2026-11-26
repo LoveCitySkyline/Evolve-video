@@ -132,6 +132,18 @@ The following schema rules describe nodes and portable strategies:
 def conditioning_system(request):
     system = (ACTIVE_SYSTEM if request.get("experiment") == "active_factorial" else
               INTERACTION_SYSTEM if request.get("experiment") == "factorial" else SYSTEM)
+    if request.get('dimension_strategy_memory'):
+        system += ("\ndimension_strategy_memory is train-only empirical exploration experience, NOT admitted strategies. "
+                   "Use per-dimension benefits, regressions, coverage and cold costs when proposing factors. "
+                   "Avoid repeating supported harmful edits; preserve uncertainty intervals and do not turn null into zero. "
+                   "A favorable aggregate does not waive mandatory or preservation constraints. "
+                   "Include feasible cost-saving or more costly alternatives only when they have a concrete hypothesis; "
+                   "all original budget caps and graph constraints still apply.")
+    if request.get('partial_training_evidence'):
+        system += ("\npartial_training_evidence contains masked training observations, not admitted strategies. "
+                   "Use complete per-metric deltas, cold costs and bounds to propose informative interventions. "
+                   "A null mean is unknown, not zero; never average only the observed seeds, claim an unknown "
+                   "metric improved, or use a bound as a measured reward. Retain original quality and budget constraints.")
     if request.get("condition_only"):
         from evovideo_skill.conditioning_interactions import CONDITION_FIELDS
         system += ("\nKeep all prompts unchanged. New nodes inherit task/shot prompts. Only change conditioning dependencies, selection, roles and temporal scope."

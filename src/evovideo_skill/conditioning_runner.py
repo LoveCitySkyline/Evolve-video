@@ -17,6 +17,9 @@ import time
 from evovideo_skill.benchmarks import BenchmarkSuite
 from evovideo_skill.conditioning_cache import ConditioningNodeCache, material_hashes
 from evovideo_skill import conditioning_bargaining as bargaining
+from evovideo_skill import conditioning_partial as partial_learning
+from evovideo_skill import conditioning_evidence as dimensional
+from evovideo_skill.conditioning_protocol import code_fingerprint, mismatch_report
 from evovideo_skill.quality_axes import from_evaluation as build_quality_axes
 from evovideo_skill.conditioning_cost import (cost_options, profile as cost_profile, selection_gain,
     pareto_points, penalty as cost_penalty, delta as cost_delta)
@@ -103,6 +106,8 @@ class ConditioningRunner:
         self.seeds = config["evaluation_seeds"]
         self.protocol = {"version": "conditioning-strategies-v2", "signature": signature,
             "workspace_protocol": WORKSPACE_VERSION,
+            "partial_learning_protocol": partial_learning.VERSION,
+            "dimension_learning_protocol": dimensional.VERSION,
             "config": {k: v for k, v in config.items() if k not in {"output_dir", "runtime"}},
             "dataset_hash": stable_hash([asdict(t) for group in
                 (dataset.train, dataset.validation, dataset.test) for t in group]),
@@ -113,7 +118,13 @@ class ConditioningRunner:
         if self.checkpoint.exists():
             self.state = json.loads(self.checkpoint.read_text())
             if self.state["protocol_hash"] != self.protocol_hash:
-                raise ValueError("conditioning protocol/assets changed; use a new output directory")
+                saved = json.loads((self.root / "protocol.json").read_text())
+                report = mismatch_report(saved, self.protocol, self.state["protocol_hash"])
+                path = self.root / 'protocol_mismatch.json'
+                write_json(path, report)
+                raise ValueError("conditioning protocol/assets changed: " +
+                                 ", ".join(report['changed_fields']) +
+                                 f"; inspect {path}; checkpoint and budget unchanged")
         else:
             self.state = {"protocol_hash": self.protocol_hash, "learned": False, "validated": False,
                 "entries": {}, "admitted_ids": [], "episodes": {}, "planner_requests": 0,
@@ -164,6 +175,21 @@ class ConditioningRunner:
         sampled.metadata.update(generation_seed=seed, evaluation_seed=seed, replicate_label=seed)
         ident = stable_hash([self.protocol_hash, asdict(sampled), graph_payload(graph), episode])
         path = self.root / "evaluations" / (ident + ".json")
+        from evovideo_skill.conditioning_continuation import cache_key
+        inherited = self.state.get('inherited_training_cache', {}).get(cache_key(task.task_id, graph, seed, episode))
+        if inherited and episode == 'train/' + task.task_id:
+            import hashlib
+            source_path = self.root / inherited['path']
+            data = source_path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != inherited['sha256']:
+                raise RuntimeError('inherited observation changed; refusing reuse')
+            saved = json.loads(data)
+            files = saved.get('files') if saved['status'] == 'ok' else saved.get('video_files')
+            if files is None or files != material_hashes(list(files)):
+                raise RuntimeError('inherited media changed or disappeared; refusing reuse')
+            if saved['status'] == 'evidence_incomplete':
+                raise EvidenceIncomplete(saved['error'], saved)
+            return saved
         if path.exists():
             record = json.loads(path.read_text())
             if record["status"] != "ok":
@@ -172,14 +198,16 @@ class ConditioningRunner:
                 raise RuntimeError("saved evaluation media changed or disappeared; do not reuse this experiment")
             return record
         unresolved = self.root / "unobserved_evaluations" / (ident + ".json")
-        if self.config.get('unresolved_policy') == 'continue' and unresolved.exists():
+        if unresolved.exists():
             saved = json.loads(unresolved.read_text())
             if saved.get('video_files') != material_hashes([saved.get('video')]):
                 raise RuntimeError('unresolved evaluation media changed; use a new run')
             raise EvidenceIncomplete(saved['error'], saved)
         cache = ConditioningNodeCache(self.root / "node_cache" / stable_hash([episode, task.task_id, seed]),
             self.signature, lambda c, s, hit, key: self.charge(c, s, hit, episode, key),
-            self.complete_reservation)
+            self.complete_reservation,
+            inherited_namespaces=self.state.get('inherited_node_namespaces', [])
+                if episode.startswith('train/') else ())
         started = time.monotonic()
         usage_before = deepcopy(self.state["episodes"].get(episode, {"calls": 0, "seconds": 0}))
         workspace = ConditioningWorkspace(self.root / "project_states", ident, sampled, graph, seed, episode)
@@ -187,9 +215,9 @@ class ConditioningRunner:
         print(f"[conditioning] project_state={workspace.path}", flush=True)
         try:
             rollout = self.evolver.rollout(sampled, graph, node_cache=cache, observer=workspace)
-            self.check_measurement(rollout.artifact, rollout.score, self.config.get('unresolved_policy') == 'continue')
             if self.signature.get("provider") == "local-h3" and rollout.artifact.metadata.get("generation_seed_applied") is not True:
                 raise RuntimeError("local H3 did not confirm the fixed evaluation seed")
+            self.check_measurement(rollout.artifact, rollout.score, self.config.get('unresolved_policy') == 'continue')
             record = {"status": "ok", "evaluation_id": ident, "task_id": task.task_id, "seed": seed,
                 "episode": episode, "graph_id": graph.graph_id, "score": rollout.score,
                 "feedback": feedback_view(rollout, "local"), "reward": rollout.reward.to_dict(),
@@ -330,6 +358,8 @@ class ConditioningRunner:
                 "condition_only": self.config.get("search_mode", "legacy") != "legacy",
                 "state": task_state(task, [r["feedback"] for r in records]),
                 "parent": graph_payload(parent), "memory": memory,
+                "partial_training_evidence": self.partial_training_context(task) if experiment else [],
+                "dimension_strategy_memory": dimensional.retrieve(self.signed_graph, task, self.config["retrieval_limit"]) if experiment else [],
                 "cost_objective": cost_options(self.config),
                 "parent_generation_cost": cost_profile(task, parent, cost_options(self.config)),
                 "bargaining": bargaining.options(self.config),
@@ -494,6 +524,8 @@ class ConditioningRunner:
         write_json(self.root / "learning_summary.json", {"train_task_count": len(self.dataset.train),
             "visited_train_tasks": sorted(set(visited)), "max_searches": self.config["max_searches"],
             "strategy_count": len(self.memory.entries), "budget": asdict(self.ledger),
+            "exploration_strategy_count": len(self.signed_graph.data.get("exploration_strategies", {})),
+            "dimension_learning_protocol": dimensional.VERSION,
             "evidence_exclusions": self.evidence_exclusion_summary(),
             "note": "The fixed budget may cover only a family-balanced subset of training tasks."})
 
@@ -511,15 +543,11 @@ class ConditioningRunner:
             parent = parents.get(task.task_id, self.baseline)
             episode = "train/" + task.task_id
             self.active_selection = None
-            try:
-                before = [self.evaluate(task, parent, s, episode) for s in self.seeds]
-            except EvidenceIncomplete as exc:
-                if self.config.get('unresolved_policy') != 'continue':
-                    raise
-                self.exclude_incomplete_experiment(index, task, parent, {'anchor': parent}, ('anchor',),
-                    'anchor', exc.details.get('seed'), {}, [], {}, exc)
-                self.commit_interaction_cursor(index, parents, visited)
-                continue
+            before = self.training_records(task, parent, episode,
+                allow_partial=self.config.get('unresolved_policy') == 'continue',
+                progress=lambda rows: self.save_partial_learning(index, task, rows, {'anchor': rows}))
+            # Persist the baseline even if proposal generation is interrupted.
+            self.save_partial_learning(index, task, before, {'anchor': before})
             proposal = self.propose(task, parent, before, self.memory.retrieve(task, self.config["retrieval_limit"]),
                                     f"factorial/{index}", experiment=True)
             if proposal is None:
@@ -530,42 +558,47 @@ class ConditioningRunner:
                 continue
             graphs, strategies = proposal
             labels = ("anchor", "a", "b", "joint") if self.config["search_mode"] == "factorial" else ("anchor", "a", "b")
-            cells, errors, excluded = {}, {}, False
+            cells, errors = {}, {}
             for label in labels:
                 graph = graphs[label]
                 write_json(self.root / "graphs" / (graph.graph_id + ".json"), graph.to_dict())
                 self.archive.record_graph(graph, stage="factorial", status="proposed", iteration=index,
                     metadata={"cell": label, "connections": connection_manifest(graph)})
+                cells[label] = []
+                def save_progress(rows):
+                    cells[label] = list(rows)
+                    self.save_partial_learning(index, task, before, cells, strategies)
                 try:
-                    partial = []
-                    for seed in self.seeds:
-                        partial.append(self.evaluate(task, graph, seed, episode))
-                    cells[label] = partial
+                    cells[label] = self.training_records(task, graph, episode,
+                        allow_partial=(self.config.get("candidate_review_policy") == "skip-experiment"
+                                       or self.config.get("unresolved_policy") == "continue"),
+                        progress=save_progress)
                 except ResearchBudgetExceeded:
                     raise
-                except EvidenceIncomplete as exc:
-                    if (self.config.get("candidate_review_policy", "stop") != "skip-experiment"
-                            and self.config.get("unresolved_policy") != "continue"):
-                        raise
-                    self.exclude_incomplete_experiment(index, task, parent, graphs, labels, label, seed,
-                                                       cells, partial, errors, exc)
-                    self.commit_interaction_cursor(index, parents, visited)
-                    excluded = True
-                    break
                 except Exception as exc:
                     if h3_run_should_stop(exc) or isinstance(exc, MeasurementUnavailable):
                         raise
                     errors[label] = str(exc)
-            if excluded:
-                continue
-            interaction = interaction_effect(cells) if set(cells) == {"anchor", "a", "b", "joint"} else None
+                # Durable masked evidence; on resume all evaluations (including
+                # unknown ones) come from their immutable media-checked cache.
+                self.save_partial_learning(index, task, before, cells, strategies)
+            from evovideo_skill.conditioning_search import factor_descriptor
+            descriptors = (self.active_selection or {}).get('descriptors') or {
+                label: factor_descriptor(task, graphs['anchor'], graphs[label], context_view(task, before))
+                for label in ('a', 'b')}
+            dimensional.observe(self.signed_graph, task, descriptors,
+                partial_learning.experiment(task.task_id, self.seeds, before, cells),
+                strategies, graphs, f'factorial/{index}')
+            complete_cells = {k: rows for k, rows in cells.items() if partial_learning.complete(rows, self.seeds)}
+            has_partial = len(complete_cells) != len(cells) or not partial_learning.complete(before, self.seeds)
+            interaction = interaction_effect(complete_cells) if set(complete_cells) == {"anchor", "a", "b", "joint"} else None
             if interaction and self.active_selection:
                 self.signed_graph.observe(task, self.active_selection["descriptors"], interaction, f"factorial/{index}")
-            if "anchor" in cells:
+            if "anchor" in complete_cells:
                 for label in ("a", "b", "joint"):
-                    if label not in cells:
+                    if label not in complete_cells:
                         continue
-                    effect = paired_effect(cells["anchor"], cells[label])
+                    effect = paired_effect(complete_cells["anchor"], complete_cells[label])
                     if label == "joint" and interaction:
                         effect["interaction"] = {"quality": interaction["quality"], "metrics": interaction["metrics"],
                             "cost_interaction": interaction.get("cost_interaction"),
@@ -573,25 +606,26 @@ class ConditioningRunner:
                             "attribution": interaction["attribution"]}
                     self.memory.observe(task, strategies[label], graphs[label], effect, f"factorial/{index}/{label}",
                                         before_graph=graphs["anchor"])
-            comparisons = {k: paired_effect(before, records) for k, records in cells.items()}
+            comparable = complete_cells if partial_learning.complete(before, self.seeds) else {}
+            comparisons = {k: paired_effect(before, records) for k, records in comparable.items()}
             preservation = {k: preservation_report(before, records,
                 self.search_options["preservation_threshold"], self.search_options["preservation_tolerance"])
-                for k, records in cells.items()} if self.search_options["enabled"] and self.search_options["local_repair"] else {}
+                for k, records in comparable.items()} if self.search_options["enabled"] and self.search_options["local_repair"] else {}
             decision_checks = {k: {"supported_gain": effect_supported(effect, self.config),
                 "preservation": preservation.get(k, {"passed": True})["passed"],
                 "mandatory_preserved": all(preserves_mandatory(a, b) for a, b in zip(before, cells[k]))}
                 for k, effect in comparisons.items()}
             eligible = [k for k, checks in decision_checks.items() if all(checks.values())]
             bargaining_points = []
-            if bargaining.options(self.config)['enabled']:
-                bargaining_points = bargaining.frontier({'parent': before, **cells}, bargaining.options(self.config))
+            if bargaining.options(self.config)['enabled'] and partial_learning.complete(before, self.seeds):
+                bargaining_points = bargaining.frontier({'parent': before, **complete_cells}, bargaining.options(self.config))
                 # Ineligible paths cannot dominate an otherwise admissible choice.
                 admissible_points = bargaining.frontier({'parent': before, **{k: cells[k] for k in eligible}}, bargaining.options(self.config))
                 allowed = {p['cell'] for p in admissible_points if p['pareto']}
                 eligible = [k for k in eligible if k in allowed]
                 winner = max(eligible, key=lambda k: (comparisons[k]['bargaining']['after']['score'],
                     comparisons[k]['bargaining']['after']['nash_log'])) if eligible else 'parent'
-                if not errors:
+                if not errors and not has_partial:
                     self.state.setdefault('stopping', {})[task.task_id] = bargaining.update_stopping(
                         self.state.get('stopping', {}).get(task.task_id), winner != 'parent', self.config)
             else:
@@ -600,17 +634,20 @@ class ConditioningRunner:
                 parents[task.task_id] = graphs[winner]
             for label in labels:
                 self.archive.record_graph(graphs[label], stage="factorial", iteration=index,
-                    status="selected" if label == winner else "execution_error" if label in errors else "observed",
+                    status="selected" if label == winner else "execution_error" if label in errors else
+                           "partially_observed" if label not in complete_cells else "observed",
                     metadata={"cell": label, "gain_to_parent": comparisons.get(label, {}).get("gain"),
                               "cost_effect": comparisons.get(label, {}).get("cost_effect"),
                               "connections": connection_manifest(graphs[label])})
             report = {"iteration": index, "task_id": task.task_id, "search_mode": self.config["search_mode"],
                 "parent_graph": parent.graph_id, "selected_cell": winner,
-                "status": "complete" if not errors else "partial_execution_failure",
+                "status": "partial_execution_failure" if errors else "partial_evidence" if has_partial else "complete",
+                "partial_learning": partial_learning.experiment(task.task_id, self.seeds, before, cells),
                 "interaction": interaction, "comparisons_to_parent": comparisons, "execution_errors": errors,
                 "preservation": preservation, "active_search": deepcopy(self.active_selection),
                 "cost_objective": cost_options(self.config),
-                "pareto_frontier": pareto_points({"parent": before, **cells}, cost_options(self.config)),
+                "pareto_frontier": pareto_points({**({"parent": before} if partial_learning.complete(before, self.seeds) else {}),
+                                                   **complete_cells}, cost_options(self.config)),
                 "selection_gains": {k: selection_gain(e, self.config) for k, e in comparisons.items()},
                 "decision_checks": decision_checks,
                 "bargaining_frontier": bargaining_points,
@@ -618,6 +655,7 @@ class ConditioningRunner:
                 "selected_graph": graph_payload(parents.get(task.task_id, parent)),
                 "connections": {k: connection_manifest(graphs[k]) for k in labels},
                 "cells": {k: [{"evaluation_id": r["evaluation_id"], "seed": r["seed"], "score": r["score"],
+                              "status": r["status"],
                               "video": r["video"], "generation_cost": r.get("generation_cost"),
                               "reserved_budget_delta": r.get("reserved_budget_delta"),
                               "generation_wall_seconds": r.get("process_diagnostics", {}).get("generation_wall_seconds"),
@@ -633,6 +671,8 @@ class ConditioningRunner:
         write_json(self.root / "learning_summary.json", {"search_mode": self.config["search_mode"],
             "train_task_count": len(self.dataset.train), "visited_train_tasks": sorted(set(visited)),
             "strategy_count": len(self.memory.entries), "budget": asdict(self.ledger),
+            "exploration_strategy_count": len(self.signed_graph.data.get("exploration_strategies", {})),
+            "dimension_learning_protocol": dimensional.VERSION,
             "active_graph_search": self.search_options,
             "cost_objective": cost_options(self.config),
             "signed_graph_nodes": len(self.signed_graph.data["nodes"]),
@@ -640,12 +680,67 @@ class ConditioningRunner:
             "evidence_exclusions": self.evidence_exclusion_summary(),
             "note": "Local paired-seed graph interventions. No real improvement is guaranteed."})
 
+    def training_records(self, task, graph, episode, allow_partial, progress=None):
+        """Collect every declared seed; no survivor-only quality mean."""
+        if episode != 'train/' + task.task_id:
+            raise ValueError('partial learning is restricted to training episodes')
+        records = []
+        for seed in self.seeds:
+            try:
+                record = self.evaluate(task, graph, seed, episode)
+            except EvidenceIncomplete as exc:
+                if not allow_partial:
+                    raise
+                record = partial_learning.partial_record(exc.details, task.metadata.get('evaluation', {}))
+                print(f"[conditioning] retained partial evidence task={task.task_id} seed={seed} "
+                      f"graph={graph.graph_id}; unknown reward withheld, measured criteria/cost retained", flush=True)
+            records.append(record)
+            if progress is not None:
+                progress(records)
+        return records
+
+    def save_partial_learning(self, index, task, before, cells, strategies=None):
+        packet = partial_learning.experiment(task.task_id, self.seeds, before, cells)
+        packet.update(iteration=index, scope={k: task_state(task)[k] for k in ('family', 'mode', 'requires_audio')},
+                      strategies=deepcopy(strategies or {}))
+        if strategies and self.active_selection and self.active_selection.get('descriptors'):
+            dimensional.observe(self.signed_graph, task, self.active_selection['descriptors'], packet,
+                strategies, {k: decode_graph(v) for k, v in self.active_selection['graphs'].items()},
+                f'factorial/{index}')
+            self.state['signed_interaction_graph'] = deepcopy(self.signed_graph.data)
+            write_json(self.root / 'exploration_strategy_memory.json', {
+                'protocol': dimensional.VERSION, 'admission_eligible': False,
+                'entries': self.signed_graph.data.get('exploration_strategies', {})})
+        write_json(self.root / 'partial_learning' / f'{index:04d}.json', packet)
+        self.state.setdefault('partial_learning', {})[str(index)] = packet
+        self.save()
+        return packet
+
+    def partial_training_context(self, task):
+        # Only train observations enter proposals, never validation/test results.
+        state = task_state(task)
+        rows = [r for r in self.state.get('partial_learning', {}).values()
+                if r.get('partial_cells') and all(state[k] == v for k, v in r['scope'].items())]
+        rows = deepcopy(rows[-self.config['retrieval_limit']:]) if self.config['retrieval_limit'] else []
+        # Per-seed provenance stays on disk. Compact summaries avoid duplicating
+        # large observation packets in every paid planner request.
+        def compact(value):
+            if isinstance(value, dict):
+                return {k: compact(v) for k, v in value.items() if k != 'pairs'}
+            if isinstance(value, list):
+                return [compact(v) for v in value]
+            return value
+        return compact(rows)
+
     def evidence_exclusion_summary(self):
         reports = [json.loads(p.read_text()) for p in (self.root / "interactions").glob("*.json")]
         excluded = [r for r in reports if r.get("status") == "evidence_incomplete"]
         return {"policy": self.config.get("candidate_review_policy", "stop"),
                 "reported_experiments": len(reports), "excluded_experiments": len(excluded),
                 "excluded_iterations": sorted(r["iteration"] for r in excluded),
+                "partially_observed_experiments": sum(r.get("status") == "partial_evidence" for r in reports),
+                "partial_learning_protocol": partial_learning.VERSION,
+            "dimension_learning_protocol": dimensional.VERSION,
                 "note": "Excluded experiments are not zero gains or successful observations; report their frequency alongside measured gains."}
 
     def exclude_incomplete_experiment(self, index, task, parent, graphs, labels, label, seed,
@@ -680,6 +775,9 @@ class ConditioningRunner:
             "parents": {k: graph_payload(g) for k, g in parents.items()}, "visited": list(visited)}
         self.state["signed_interaction_graph"] = deepcopy(self.signed_graph.data)
         self.save()
+        write_json(self.root / 'exploration_strategy_memory.json', {
+            'protocol': dimensional.VERSION, 'admission_eligible': False,
+            'entries': self.signed_graph.data.get('exploration_strategies', {})})
         if self.search_options["enabled"]:
             audits = [json.loads(p.read_text())["audit"] for p in (self.root / "search_decisions").glob("*.json")]
             coverages = [a.get("evidence_coverage", {}) for a in audits]
@@ -1184,12 +1282,20 @@ def main():
                         help="Across phases: stop or preserve unresolved comparisons and continue")
     parser.add_argument("--require-independent-final", action="store_true")
     parser.add_argument("--continue", dest="resume", action="store_true")
+    parser.add_argument("--restore-import-model", action="store_true",
+                        help="Restore the saved Codex model for an audited learning import only")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     if args.memory and args.phase != "test":
         parser.error("--memory is only accepted for --phase test")
     config = json.loads(Path(args.config).read_text())
+    if args.restore_import_model:
+        if not args.resume:
+            parser.error('--restore-import-model requires --continue')
+        from evovideo_skill.conditioning_continuation import restore_import_model
+        model = restore_import_model(Path(args.output_dir or config['output_dir']))
+        print(f'[conditioning] restored imported Codex model={model or "CLI default"}', flush=True)
     for key in ("task_file", "search_mode", "max_searches", "candidate_review_policy", "unresolved_policy"):
         if getattr(args, key) is not None:
             config[key] = getattr(args, key)
@@ -1268,6 +1374,8 @@ def main():
             "h3_local_model_revision": settings.h3_local_model_revision,
             "graph_planner_backend": settings.graph_planner_backend,
             "training_coverage": training_coverage(dataset.train, config),
+            "partial_learning_protocol": partial_learning.VERSION,
+            "dimension_learning_protocol": dimensional.VERSION,
             "note": "No generation/planning API calls. Test variants share budget caps, not equal actual compute."}, indent=2))
         return
     root = Path(args.output_dir or config["output_dir"]).resolve()
@@ -1290,7 +1398,6 @@ def main():
         if profiles:
             augmenter = build_conditioning_verifier(profiles["runtime"], root / "verifier" / "runtime", settings)
             final_augmenter = build_conditioning_verifier(profiles["final"], root / "verifier" / "final", settings)
-            write_json(root / "verifier_profiles.json", profiles)
         elif not args.smoke and config.get("final_vlm_model"):
             _, final_augmenter = build_runtime(replace(settings, vlm_model=config["final_vlm_model"],
                 video_output_dir=str(root / "final_assessor"), agent_state_dir=str(root / "final_assessor_state")))
@@ -1304,7 +1411,7 @@ def main():
             "final_vlm_model": profiles["final"]["model"] if profiles else config.get("final_vlm_model") or settings.vlm_model,
             "tool_manifest": [tools.spec(n).to_dict() for n in sorted(tools.available_names())],
             "planner": {k: v for k, v in asdict(proposer.config).items() if "key" not in k} if proposer else {},
-            "code_hash": stable_hash({p.name: stable_hash(p.read_bytes().hex()) for p in Path(__file__).parent.glob("*.py")}),
+            "code_hash": code_fingerprint(),
             "verifier_environment": {k: v for k, v in os.environ.items()
                 if k.startswith(("H3_OMNI_", "VLM_", "EVOVIDEO_VLM_")) and not any(s in k for s in ("KEY", "TOKEN", "SECRET"))},
             "evidence_type": "synthetic_smoke" if args.smoke else "real_video"}
@@ -1316,6 +1423,8 @@ def main():
             tools=tools, planner=FixedTaskPlanner(), evaluators=build_evaluator_suite(settings),
             vlm_augmenter=augmenter, template_mutations_enabled=False)
         runner = ConditioningRunner(dataset, evolver, planner, root, config, signature, final_augmenter)
+        if profiles:
+            write_json(root / "verifier_profiles.json", profiles)
         try:
             if args.phase in {"learn", "all"}:
                 runner.learn()

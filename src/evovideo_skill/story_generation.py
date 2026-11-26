@@ -2,11 +2,22 @@
 from copy import deepcopy
 import json
 
-VERSION = "scoped-story-generation-v1"
+VERSION = "scoped-story-generation-v1.1"
 GENERATORS = {"mock_text_to_video", "h3_t2va", "h3_ref2va", "h3_fl2va"}
 
+COMPLETION = (
+    "Timing within this clip: perform the declared current action and reach its required end state "
+    "before the cut. Approaching a destination or beginning a transfer is not the completed end state. "
+    "Do not spend the clip replaying a previous handover or adding an undeclared interaction. "
+    "Keep the final required relation readable where the source permits it; do not reveal a deliberately "
+    "hidden object, add a release/closure not required by the source, or freeze a required ongoing motion. "
+    "A supplied boundary image fixes the visible start; preserve physical continuity from it, but "
+    "do not treat an accidental pose, duplicate prop or missing destination in it as the desired outcome. "
+    "Do not correct an incompatible start by teleporting, duplicating or silently deleting objects."
+)
 
-def shot_prompt(task, index):
+
+def shot_prompt(task, index, duration_seconds=None):
     """Use the declared current state; never replay previous action prose.
 
     Unstructured/custom shot prompts retain their original behavior. Only shots
@@ -24,6 +35,7 @@ def shot_prompt(task, index):
         # Do not silently discard custom camera/content instructions.
         return f"{global_text}\n{shot['prompt']}".strip(), None
     rule = contract["shots"][index]
+    duration_seconds = shot.get("duration_seconds") if duration_seconds is None else duration_seconds
     setup = contract["semantics"]["initial_setup"]
     removed = bool(setup and global_text.startswith(setup))
     persistent = global_text[len(setup):].strip() if removed else global_text
@@ -39,6 +51,12 @@ def shot_prompt(task, index):
     lines.append("CURRENT required start state: " + json.dumps(rule["preconditions"], ensure_ascii=False))
     lines.extend("Perform this action in order: " + e["description"] for e in rule["events"])
     lines.append("Required end state: " + json.dumps(rule["postconditions"], ensure_ascii=False))
+    if rule["postconditions"]:
+        if duration_seconds is not None:
+            lines.append(f"Requested clip duration: {duration_seconds} seconds. Finish the required action "
+                         "and establish the end state within this duration; any overrun beyond it is "
+                         "discarded and cannot complete the task.")
+        lines.append(COMPLETION)
     if rule.get("invariants"):
         lines.append("Throughout this clip: " + json.dumps(rule["invariants"], ensure_ascii=False))
     lines.extend(["Appearance references define identity/layout, not a command to reset pose or object state. "
@@ -46,6 +64,8 @@ def shot_prompt(task, index):
     return "\n".join(lines), {"protocol": VERSION, "shot_index": index,
         "preconditions": deepcopy(rule["preconditions"]), "postconditions": deepcopy(rule["postconditions"]),
         "initial_setup_removed_from_global": removed,
+        "completion_instruction": "declared_end_state_before_cut" if rule["postconditions"] else None,
+        "requested_duration_seconds": duration_seconds,
         "state_satisfaction": "unverified; textual requirements do not establish visual continuity"}
 
 

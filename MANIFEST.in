@@ -1,0 +1,10 @@
+include .env.example CHANGELOG.md LICENSE NOTICE CITATION.cff THIRD_PARTY_NOTICES.md CONTRIBUTING.md SECURITY.md
+include README_MINIMAX_H3.md
+recursive-include docs *.md
+recursive-include configs *.json *.toml
+recursive-include examples *.json
+recursive-include benchmarks *.json *.jsonl *.txt *.md LICENSE *.py
+recursive-include paper *.json *.txt *.md *.py
+recursive-include scripts *.py *.sh
+recursive-include tests *.py *.json
+global-exclude __pycache__ *.py[cod] .DS_Store *.mp4 *.mov *.ckpt *.safetensors

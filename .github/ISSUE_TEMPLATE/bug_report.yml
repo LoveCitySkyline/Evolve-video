@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a reproducible software issue without credentials or private media.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and observed behavior
+      description: Include a small synthetic input and the command; redact all credentials and private URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit, OS, Python version, FFmpeg version and optional dependencies.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior

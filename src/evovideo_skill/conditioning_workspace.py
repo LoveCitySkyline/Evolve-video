@@ -75,7 +75,12 @@ def repair_impact(parent, child):
 def planner_project(task, parent, records, operation):
     """Only caller-provided runtime observations may cross the planning boundary."""
     for record in records:
-        if record.get("task_id") != task.task_id or record.get("status") != "ok":
+        from evovideo_skill.conditioning_partial import VERSION as PARTIAL_VERSION
+        training_partial = (operation.startswith('factorial/')
+                            and record.get('status') == 'evidence_incomplete'
+                            and record.get('partial_protocol') == PARTIAL_VERSION
+                            and record.get('score') is None)
+        if record.get("task_id") != task.task_id or (record.get("status") != "ok" and not training_partial):
             raise ValueError("project observation must be a successful evaluation of the current task")
         episode = record.get("episode", "")
         if operation.startswith("test/adaptive/"):
@@ -101,6 +106,7 @@ def planner_project(task, parent, records, operation):
     for record in records:
         nodes = record.get("feedback", {}).get("nodes", {})
         observations.append({"evaluation_id": record["evaluation_id"], "graph_id": record["graph_id"],
+            "measurement_status": record.get('status'),
             "seed": record["seed"], "is_parent": record["graph_id"] == parent.graph_id,
             "artifacts": {node_id: {key: deepcopy(evidence[key]) for key in (
                 "artifact_id", "tool", "input_nodes", "input_artifact_ids", "cache_hit",

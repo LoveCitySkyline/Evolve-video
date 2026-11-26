@@ -451,7 +451,7 @@ def add_boundary_crops(reviewer, evidence, manifest):
 
 
 def review_group(owner, task, artifact, public, subset, rows, folder, group, digest, expected_source_hash=None,
-                 schedule=None):
+                 schedule=None, _scoped_cache_bypass=False):
     """Configured blind assessments on enhanced evidence, or retain uncertainty."""
     from evovideo_skill.conditioning_verifier import ConditioningVideoVerifier, VerifierFormatError, VerifierEvidenceError
     from evovideo_skill.api_tools import VideoApiError
@@ -459,6 +459,13 @@ def review_group(owner, task, artifact, public, subset, rows, folder, group, dig
     source_hash = stable_hash(Path(artifact.metadata['local_video_path']).read_bytes().hex())
     if expected_source_hash is not None and source_hash != expected_source_hash:
         raise VerifierEvidenceError('candidate source changed before automatic review')
+    from evovideo_skill.scoped_evaluation_cache import enabled as reuse_enabled, review as reuse_review
+    if (not _scoped_cache_bypass and reuse_enabled(owner, subset)
+            and any(r.get('scoped_measurement_id') for values in rows.values() for r in values)):
+        return reuse_review(owner, task, artifact, public, subset, rows, folder, group, digest,
+            source_hash, schedule, lambda part, part_rows: review_group(owner, task, artifact,
+                public, part, part_rows, folder, group, digest, source_hash, schedule,
+                _scoped_cache_bypass=True))
     from evovideo_skill.verifier_facts import fact_conflicts
     subset = review_rules(subset, public)
     audit = {}

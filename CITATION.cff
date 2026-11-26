@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software release; paper metadata will be added when publicly available."
+type: software
+title: "EvolveVideo: Evidence-Guided Conditional Video Workflows"
+authors:
+  - name: "EvolveVideo contributors"
+version: 0.3.0
+date-released: 2026-11-26
+license: Apache-2.0
+repository-code: "https://github.com/LoveCitySkyline/Evolve-video"
+url: "https://github.com/LoveCitySkyline/Evolve-video"

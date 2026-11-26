@@ -478,9 +478,14 @@ class H3AVConcatTool(_H3MediaTool):
         for track in range(audio_count):
             args += ["-map", f"[audio{track}]"]
         output = self._output(".mp4")
-        _command(args + ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(output)])
+        # Preserve the normalized source pixels. Lossy whole-video encoding can
+        # change an unchanged prefix when the suffix changes (encoder lookahead),
+        # defeating evidence identity before the verifier even sees the video.
+        _command(args + ["-c:v", "libx264", "-crf", "0", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(output)])
         metadata, frames = self._video(output, task, plan)
-        return self._artifact(task, context, {"artifact_type": "video", **metadata, "concat_sources": lineage}, frames, sources)
+        return self._artifact(task, context, {"artifact_type": "video", **metadata, "concat_sources": lineage,
+            "concat_encoding": {"version": "lossless-normalized-concat-v1", "codec": "libx264",
+                                "crf": 0, "lossless_after_normalization": True}}, frames, sources)
 
 
 def register_h3_media_tools(registry: ToolRegistry, output_dir: str | Path | None = None) -> None:

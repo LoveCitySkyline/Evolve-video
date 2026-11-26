@@ -1,8 +1,174 @@
 # V41：从视觉观察到预算内策略选择
 
-当前维护版本：`dependency-scoped-evaluation-v41.3`。属性观察：
+当前维护版本：`scoped-evidence-reuse-v41.7`。属性观察：
 `isolated-attribute-observations-v1.3`。决策维度：`story-quality-axes-v1`。
 V41/V41.1/V41.2 原始协议、提示词及匿名问题 ID 保留用于旧记录回放，不将旧响应重标为新观察。
+
+## V41.7：单轮评估按证据依赖复用
+
+沿用 V41.6 提示词和单轮基础评估，新增 `dependency-scoped-measurements-v1`。
+完整规则和检查命令见 [评估复用说明](evaluation_reuse_v417.md)。
+
+- 修改末镜后，未变镜头的局部判断可直接复用；匹配实际输入媒体、时间窗、源任务、
+  身份/参考条件、指标契约、模型和提示词版本，不使用任务名或路径长度代替证据。
+- 复用完整依赖组及合法复核快照，包含低分和未知。未知不填零，也不重复询问到通过。
+- 全片指标照常重评；跨镜指标包括授权前镜上下文。增强复核还校验原始全帧序列，
+  不把低 FPS 采样相同误当成高 FPS 复核证据相同。
+- 命中不新增模型调用或复核预算预留；生成冷成本、总预算、历史消耗及准入保护不变。
+  缓存只在同一运行、同一评估阶段内共享，不增加独立观察数。
+- 诊断新增局部初评和复核复用计数；仍须分别查看质量、未知覆盖率、实际验证调用和生成开销。
+
+仅在本地实现；四机冻结的 V41.4 对照保持原版本。新版本使用新的评估目录，
+不能直接覆盖旧目录的协议签名后继续。原视频可继续使用，不需要重新生成。
+
+## V41.6：把判定顺序写入实际请求
+
+提示词编译版本为 `scope-stable-prompts-v2`。完整说明见
+[评估提示词协议](evaluation_prompt_v416.md)。这次沿用 V41.5 的请求路由与输出契约，
+统一当前初评/复核的观察顺序：限定属性和时间 → 绑定对象 → 描述可见事实 → 比较目标
+谓词 → 按契约分类/评分 → 检查格式与证据的一致性。
+
+- 只允许相关窗口证据影响局部结论；全片指标仍看完整证据。禁止因后续剧情改变前镜结论。
+- 身份依外观定义；位置、形状、张力、运动分别判。错误初态不自动否定后续动作，
+  结束状态也不能单独否定早先已完成的动作。空间关系保留指定参照系，不自行加距离阈值。
+- 可见反例、遮挡、模糊、采样缺口和媒体缺失分开。未知不填零分；不相关的未知也不能
+  覆盖已有的决定性反例。沿用当前程序中的投影、分指标学习、评分和准入逻辑。
+- 补上 `boundary_motion` 请求域的专用提示；运动使用边界和授权邻近序列，
+  单帧姿态、机械部件运动或模糊本身不能证明目标运动。
+- 质量观察明确不考虑成本、奖励和通过门槛；这些由宿主的成本账本与选择器处理。
+  没有增加投票、模型调用上限或可用生成预算。
+- 历史响应协议及狭窄格式补丁保留原接口。新的提示词文本进入已有缓存指纹，
+  不混用旧评估；该版本尚未包含 V41.7 的局部证据复用。
+
+本地离线验证命令：
+
+```bash
+PYTHONPATH=src:tests python -m unittest \
+  test_evaluation_v416 test_evaluation_v415 test_evaluation_v414 \
+  test_evaluation_v413 test_evaluation_v412 test_evaluation_v411 \
+  test_evaluation_v41 test_verifier_review test_verifier_identity \
+  test_predicate_evidence test_predicate_scope test_criterion_grounding \
+  test_physical_motion_isolation test_scoped_judgment \
+  test_conditioning_dimension_learning test_conditioning_partial \
+  test_conditioning_interactions test_conditioning_cost
+```
+
+媒体测试需要 FFmpeg/FFprobe 在 PATH。网络响应均为测试替身；通过不代表 VLM 视觉判断
+已稳定。V41.6 暂存于本地，四机核心对照继续使用冻结的 V41.4；不在已有实验中途更换。
+提示词对照应预先固定旧视频、人工标签、模型和调用预算，再单独运行，不能反复重试到通过。
+
+本地验证（2026-10-18）：上述 229 项定向测试中先通过 212 项，17 项媒体测试因 PATH
+缺 FFmpeg/FFprobe 跳过；加入仓库已有工具后单独补跑，17 项全部通过（20.795 秒）。
+最后一次措辞调整后重新执行提示词接口测试 16 项，全部通过。
+本轮新增 6 项测试，覆盖真实请求构建、边界运动引用、未知不重试、局部契约/成本隔离、
+历史补丁接口、提示词缓存指纹；使用模拟提供方响应，无真实 VLM 或生成调用。
+
+## V41.5：按请求契约选择提示词
+
+本次调整请求接口，不改质量评分、分指标学习、净收益/博弈选择、未知处理、准入条件或生成预算。
+
+- 当前属性观察使用统一的简短公共规则，加上本组实际需要的属性、动作、初始场景、物理连续性规则；依据结构化观察类型选择，不根据任务名称或之前的分数打补丁。
+- 当前逐窗口普通指标与全片普通指标各使用自己的格式。全片物理运动保留专用提示和剧情隔离。缺失 assessment 的补丁请求只要求指定补丁，不再叠加完整 criteria 格式要求；无法真实补全时仍允许 cannot_complete。历史事实格式及缺失 credit 补丁保留原接口。
+- 输出字段取自已有契约。全片 `response_shape` 现在同时列出校验器要求的非物理 `assessment`、外观 `scope_checks` 和适用的 `observation_basis`，减少“提示给了基础格式、校验还要求另一套字段”的不一致。
+- 明确可见反例与真实遮挡/模糊/采样缺口不同；未知不计零分。不根据文字解释猜分或自动改写时间戳。
+- 有纠正反馈时才附加纠正规则：结构修正与重新观察分开，无目标分数、不额外增加重试。原有物理判断的具体时间字段错误仍传递给第二次请求。
+- 实际发送的请求记录 `prompt_compilation`：路由、文本字节数、系统提示 SHA256、接口协议。新提示词指纹参与缓存键，防止旧结果被误当成新提示词的评测结果。
+
+提示词精简只影响部分文本；没有减少图片、降分辨率或提高请求预算。媒体可能仍是主要 token 开销。
+单次 `complete` 证明协议处理完成，不证明视觉判断准确或重复判断稳定。是否改善视觉质量测量仍需固定旧视频与已有人工标签的对照。
+
+本地验证（2026-10-17）：Python 3.12，虚拟环境及 FFmpeg/FFprobe 加入 PATH 后，
+全量 1,151 项测试通过（122.936 秒）；最后一次提示词/补丁格式/评估契约定向回归
+117 项通过（24.801 秒）。未调用真实验证模型。测试中同时检查实际 DashScope/Gemini
+请求的文本、媒体数量、原始契约、未知投影和旧接口兼容性。最初未配置完整 PATH 的
+运行出现环境相关失败，恢复运行时后重新运行，没有放宽业务断言来跳过失败。
+
+同步仓库中的 `src/evovideo_skill/`、`scripts/`、`tests/`，说明在 `docs/`。
+本次直接修改/新增：`conditioning_verifier.py`、`verifier_prompting.py`、
+`scripts/audit_verifier_prompts.py`、`tests/test_evaluation_v415.py`、
+`tests/test_scoped_judgment.py` 和本文件。
+若服务器还缺上一轮分指标学习代码，应同步上述完整目录。
+
+先做离线检查（零模型、零生成调用）：
+
+```bash
+PYTHONPATH=src:tests python -m unittest test_evaluation_v415 test_evaluation_v414 test_evaluation_v413 test_evaluation_v41 test_verifier_review
+PYTHONPATH=src python scripts/audit_verifier_prompts.py \
+  --run-dir outputs/h3_dimension_learning_vyZFNc \
+  > outputs/h3_dimension_learning_vyZFNc.prompt-audit.json
+```
+
+然后复用已存在且已提交的测试视频做三个任务的接口回归。保留终端中的 API key，
+新目录的日志放在目录外，避免空目录保护将 `tee` 创建的日志认成旧实验：
+
+```bash
+set -o pipefail
+export CONDITION_FINAL_VERIFIER_MODEL=qwen3.8-flash
+review_dir="$(mktemp -d outputs/h3_v415_prompt_canary_XXXXXX)"
+PYTHONPATH=src python scripts/recheck_conditioning_outputs.py \
+  --run-dir outputs/h3_story350_semantics_v2_RowaH0 \
+  --config configs/h3_story350_debug.json \
+  --task-file outputs/story350_smoke15_semantics_v2_prepared/story350_h3.json \
+  --task-id story350-clay_coil \
+  --task-id story350-chain_toy \
+  --task-id story350-market_change \
+  --seed 42 \
+  --output-dir "$review_dir" \
+  2>&1 | tee "${review_dir}.log"
+PYTHONPATH=src python scripts/diagnose_verifier_batch.py \
+  --run-dir "$review_dir" > "${review_dir}.diagnostics.json"
+PYTHONPATH=src python scripts/report_evaluation.py --run-dir "$review_dir"
+```
+
+复测会调用验证模型，但不生成视频、不补缺失基线，也不改写旧分数。不要将 V41.5
+直接 `--continue` 到旧学习目录；协议变更后不能混用旧评估缓存。先在独立复测目录检验接口。
+发生传输错误时，同版本同配置可在原复测命令增加 `--resume` 复用已完成评估，不必换目录重做。
+
+对照先固定模型、视频、seed、媒体设置和预算，查看 `invalid_response`、未决覆盖率、
+额外纠正/复核次数、真实调用 token/耗时，再对已有人工标注看误判。不要以通过率提高作为
+准确率提高，也不要用这些开发视频报告 heldout 方法收益。需要检验波动时，再用预先固定的
+小子集独立重复一次；不挑选“更好看”的回答，不在每个生产样本上新增循环投票。
+
+## V41.4：纠正请求保留时间字段错误
+
+Flash 的 `market_change / seed=123 / group=7` 全片运动判断两次引用了窗口结束点：
+`[0,3,6]` 不符合 `[0,6)`，`[6,9,12]` 不符合 `[6,12)`。调度器明确以
+`format_reassessment_exhausted` 放弃该项；不是预算不足，也不是逐窗口评分缺失。
+
+发现的程序缺口：全片路径创建第二次请求时覆盖了具体反馈，只保留“重新判断”的通用指令。
+现在时间字段错误带有结构化字段路径、窗口编号、半开区间和允许的前窗口边界上下文，
+并进入已有的那一次纠正请求。请求的时间契约同时从实际媒体清单提取首尾帧时间，
+例如 `5.958333`、`11.958333`；不计算替代时间，不自动改写模型引用，也不把边界静帧当成
+完整运动证据。旧回答的分数、解释、剧情文字不作为新判断的参考答案。
+
+仍然最多初评一次加纠正一次；继续失败则保留未知，不额外开启复核循环。真实负分和
+证据不足均允许，局部正分不能覆盖未知的全片连续性。质量门槛、生成预算、净收益及博弈选择不变。
+此改动修复了反馈链路，离线测试不能保证 Flash 下一次返回有效引用或视觉判断准确。
+
+验证：45 项定向回归通过；使用仓库 Python 3.12 虚拟环境及已有 FFmpeg/FFprobe 后，
+全量 1,099 项测试通过（104.360 秒）。初次系统 Python 运行因媒体工具不在 PATH 而失败，
+没有通过修改测试或放宽断言绕过。未调用真实验证模型。
+
+同步 `src/evovideo_skill/` 和 `tests/`（说明在 `docs/`）。不用重建素材，也不用重跑整个批次。
+先运行离线回归，再用旧视频只重测问题组，最多两次模型调用：
+
+```bash
+PYTHONPATH=src:tests python -m unittest test_evaluation_v414 test_criterion_grounding test_physical_motion_isolation test_evaluation_policy
+set -o pipefail
+export CONDITION_FINAL_VERIFIER_MODEL=qwen3.8-flash
+probe_dir="$(mktemp -d outputs/h3_v414_motion_probe_XXXXXX)"
+PYTHONPATH=src python scripts/recheck_verifier_group.py \
+  --judgment-dir outputs/h3_v413_flash_seeds123456_rxx4wO/verifier/final/judgments/64f3ea8472b54fe083ba1c2186aba5d1892c8c011c550e6c85746105922ba525 \
+  --group 7 \
+  --config configs/h3_story350_debug.json \
+  --task-file outputs/story350_smoke15_semantics_v2_prepared/story350_h3.json \
+  --output-dir "$probe_dir" \
+  2>&1 | tee "${probe_dir}.log"
+cat "$probe_dir/summary.json"
+```
+
+单组结果不改写旧批次，也不构成整视频重新验收或方法收益。不要用 V41.4 对旧 V41.3 目录
+执行整批 `--resume`，或手改缓存协议。若单组通过，再决定是否需要完整的新版本复测。
 
 ## V41.3：统一依赖隔离、分类入口和诊断
 

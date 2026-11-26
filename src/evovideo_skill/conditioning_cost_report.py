@@ -16,7 +16,10 @@ def export_cost_report(root, summary, objective):
     def label_rows(entry, interaction=False):
         costs = entry.get('cost_means') or {}
         prefix = '交互' if interaction else '边际'
-        return [(f'{prefix}质量 {number(entry.get("mean"), True)}', entry.get('mean')),
+        quality = f'{prefix}质量 {number(entry.get("mean"), True)}'
+        if entry.get('quality_bounds') and entry.get('mean') is None:
+            quality = f'{prefix}质量界限 [' + ', '.join(number(x, True) for x in entry['quality_bounds']) + ']'
+        return [(quality, entry.get('mean')),
                 (f'调用变化 {number(costs.get("calls"), True)}', None),
                 (f'生成视频秒变化 {number(costs.get("generated_seconds"), True)}', None),
                 (f'{prefix}净收益 {number(costs.get("net_gain"), True)}', costs.get('net_gain')),
@@ -44,11 +47,33 @@ def export_cost_report(root, summary, objective):
         dimensions = sorted(set(a.get('metric_means', {})) | set(b.get('metric_means', {})) | set(edge.get('metric_means', {})))
         metric_table = table(['指标', 'A 边际', 'B 边际', 'A×B 交互'], [[k, *[
             number(v.get('metric_means', {}).get(k), True) for v in (a,b,edge)]] for k in dimensions])
+        bounded_rows = []
+        for label, entry in (('A', a), ('B', b), ('A×B', edge)):
+            for name, value in (entry.get('dimension_evidence') or {}).get('metrics', {}).items():
+                bounded_rows.append([label, name, number(value['mean'], True),
+                    '[' + number(value['lower'], True) + ', ' + number(value['upper'], True) + ']',
+                    f"{value['measured_seed_pairs']}/{value['planned_seed_pairs']}"])
+        metric_table += table(['经验', '指标', '完整均值', '可能范围（非置信区间）', '已测量配对'], bounded_rows)
         diagrams.append('<section>'+''.join(svg)+metric_table+'<details><summary>条件修改与适用上下文</summary><pre><code>'+
                         escape(json.dumps(details, ensure_ascii=False, indent=2))+'</code></pre></details></section>')
     experiments = []
     for path in sorted((root/'interactions').glob('*.json')):
         report = json.loads(path.read_text())
+        partial = report.get('partial_learning')
+        if partial and partial.get('partial_cells'):
+            partial_rows = []
+            for label, effect in partial['comparisons_to_parent'].items():
+                q, cost = effect['quality'], effect['cost']
+                means = cost.get('means') or {}
+                partial_rows.append([label, f"{q['measured_count']}/{q['planned_count']}",
+                    number(q['mean'], True), f"[{number(q['lower'], True)}, {number(q['upper'], True)}]",
+                    number(means.get('calls'), True), number(means.get('generated_seconds'), True),
+                    ', '.join(effect['complete_metric_deltas']) or '无完整指标配对'])
+            experiments.append('<section><h3>实验 '+str(report['iteration'])+' · 部分证据保留</h3>'
+                '<p>所有计划 seed 保留在分母中。未知没有赋零分；区间是未决值的可能范围，不是统计置信区间。'
+                '完整指标及成本可指导后续探索；只有证据完整并通过原有保护检查的比较才能选择或准入。</p>'+
+                table(['路径', '完整质量配对', '质量收益', '收益区间', '调用变化', '生成秒数变化', '完整指标'], partial_rows)+
+                '</section>')
         if report.get('status') == 'evidence_incomplete':
             experiments.append('<section><h3>实验 '+str(report['iteration'])+' · '+escape(report['task_id'])+
                 ' · 证据不足，整轮排除</h3><p>父路径保持不变；不计算本轮收益或交互，不更新经验图。'

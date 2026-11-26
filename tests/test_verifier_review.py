@@ -281,6 +281,13 @@ class RunnerAbstentionTests(unittest.TestCase):
         from evovideo_skill.conditioning_runner import EvidenceIncomplete
         return EvidenceIncomplete('disputed', {'verification': {'disagreement_criteria': ['state']}, 'seed': 42})
 
+    def training_pending(self, task, graph, seed, episode):
+        # Match the identity fields evaluate() durably attaches to abstentions.
+        exc = self.pending()
+        exc.details.update(task_id=task.task_id, graph_id=graph.graph_id, seed=seed,
+                           episode=episode, evaluation_id=f'{task.task_id}/{graph.graph_id}/{seed}', video=None)
+        raise exc
+
     def test_saved_abstention_keeps_partial_quality_cost_and_is_not_reexecuted(self):
         from evovideo_skill.conditioning_runner import EvidenceIncomplete
         original = self.runner.evolver.rollout
@@ -307,30 +314,32 @@ class RunnerAbstentionTests(unittest.TestCase):
                 self.runner.evaluate(*args)
 
     def test_parent_abstention_does_not_stop_or_learn_false_gain(self):
-        with patch.object(self.runner, 'evaluate', side_effect=self.pending()):
+        with patch.object(self.runner, 'evaluate', side_effect=self.training_pending):
             self.runner.learn()
         self.assertTrue(self.runner.state['learned'])
         self.assertFalse(self.runner.memory.entries)
         summary = self.runner.evidence_exclusion_summary()
-        self.assertEqual(summary['excluded_experiments'], summary['reported_experiments'])
+        self.assertEqual(summary['excluded_experiments'], 0)
+        self.assertEqual(summary['partially_observed_experiments'], summary['reported_experiments'])
         with patch.object(self.runner, 'evaluate', side_effect=AssertionError('replay')):
             self.runner.learn()
 
-    def test_candidate_abstention_excludes_entire_factorial(self):
+    def test_anchor_abstention_keeps_complete_comparisons_to_parent(self):
         original = self.runner.evaluate
         count = 0
         def evaluate(*args):
             nonlocal count
             count += 1
             if count == len(self.runner.seeds) + 2:
-                raise self.pending()
+                self.training_pending(*args)
             return original(*args)
         with patch.object(self.runner, 'evaluate', side_effect=evaluate):
             self.runner.learn()
         report = json.loads((self.runner.root / 'interactions/0000.json').read_text())
-        self.assertTrue(report['excluded_from_estimation'])
+        self.assertEqual(report['status'], 'partial_evidence')
         self.assertIsNone(report['interaction'])
-        self.assertEqual(report['comparisons_to_parent'], {})
+        self.assertEqual(set(report['comparisons_to_parent']), {'a', 'b', 'joint'})
+        self.assertIsNone(report['partial_learning']['comparisons_to_parent']['anchor']['quality']['mean'])
 
     def test_validation_unknown_blocks_admission_without_stopping(self):
         self.runner.learn()

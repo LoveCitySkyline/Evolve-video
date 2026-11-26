@@ -1,0 +1,56 @@
+{
+  "fixture_only": true,
+  "nodes": [
+    {
+      "id": "shot1",
+      "dependencies": [],
+      "kind": "generate",
+      "seconds": 10,
+      "parameters": {
+        "model": "synthetic-fixture",
+        "seed": 42,
+        "prompt": "Establish a room."
+      }
+    },
+    {
+      "id": "boundary1",
+      "dependencies": [
+        "shot1"
+      ],
+      "kind": "extract",
+      "seconds": 0,
+      "parameters": {
+        "frame_index": 239
+      }
+    },
+    {
+      "id": "shot2",
+      "dependencies": [
+        "boundary1"
+      ],
+      "kind": "generate",
+      "seconds": 10,
+      "parameters": {
+        "model": "synthetic-fixture",
+        "seed": 42,
+        "prompt": "Continue the declared event."
+      }
+    },
+    {
+      "id": "movie",
+      "dependencies": [
+        "shot1",
+        "shot2"
+      ],
+      "kind": "compose",
+      "seconds": 0,
+      "parameters": {
+        "fps": 24
+      }
+    }
+  ],
+  "targets": [
+    "movie"
+  ],
+  "cache_fingerprints": []
+}
